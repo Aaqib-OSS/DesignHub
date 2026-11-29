@@ -3,7 +3,7 @@
   "reason": "Limits sit a little above the sizes on main. Raise one only in a reviewed change, with the reason in the pull request.",
   "routes": {
     "/": 233,
-    "/accessibility": 397,
+    "/accessibility": 376,
     "/backgrounds": 313,
     "/brand-dna": 295,
     "/brand": 293,

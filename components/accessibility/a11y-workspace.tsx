@@ -1,22 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 
 import { A11yColorsPanel } from "@/components/accessibility/a11y-colors-panel";
 import { VisionFilters } from "@/components/accessibility/vision-filters";
-import { VisionPanel } from "@/components/accessibility/vision-panel";
-import { PaletteVisionResults } from "@/components/accessibility/palette-vision-results";
 import { VisionPreview } from "@/components/accessibility/vision-preview";
 import { ContrastResults } from "@/components/accessibility/contrast-results";
 import { FocusIndicatorResults } from "@/components/accessibility/focus-indicator-results";
 import { GradientContrastResults } from "@/components/accessibility/gradient-contrast-results";
-import { HeadingsResults } from "@/components/accessibility/headings-results";
-import { MotionResults } from "@/components/accessibility/motion-results";
-import { ReadabilityPanel } from "@/components/accessibility/readability-panel";
-import { TargetsPanel } from "@/components/accessibility/targets-panel";
-import { TargetsPreview } from "@/components/accessibility/targets-preview";
-import { TextSpacingPanel } from "@/components/accessibility/text-spacing-panel";
-import { A11yTypePanel } from "@/components/accessibility/a11y-type-panel";
 import { A11yReportPanel } from "@/components/accessibility/a11y-report-panel";
 import { useIsAdvanced } from "@/components/ui/advanced";
 import { useI18n } from "@/components/layout/locale-provider";
@@ -27,6 +19,45 @@ import { useFontMeta } from "@/hooks/use-font-catalog";
 import { useA11yReport } from "@/hooks/use-a11y-report";
 import { useA11yStore } from "@/store/a11y-store";
 import type { A11yTab } from "@/types/a11y";
+
+/** Holds a lazily loaded panel's place until its code arrives, so the page does not jump. */
+function PanelSkeleton({ height = "h-56" }: { height?: string }) {
+  return <div aria-hidden="true" className={`${height} rounded-lg border border-dashed border-border bg-muted/30`} />;
+}
+
+// Only the Contrast tab is open on a first visit. The other tabs' panels load when their tab is first opened.
+const VisionPanel = dynamic(() => import("@/components/accessibility/vision-panel").then((m) => m.VisionPanel), {
+  loading: () => <PanelSkeleton />,
+});
+const PaletteVisionResults = dynamic(
+  () => import("@/components/accessibility/palette-vision-results").then((m) => m.PaletteVisionResults),
+  { loading: () => <PanelSkeleton height="h-40" /> },
+);
+const A11yTypePanel = dynamic(() => import("@/components/accessibility/a11y-type-panel").then((m) => m.A11yTypePanel), {
+  loading: () => <PanelSkeleton />,
+});
+const ReadabilityPanel = dynamic(
+  () => import("@/components/accessibility/readability-panel").then((m) => m.ReadabilityPanel),
+  { loading: () => <PanelSkeleton /> },
+);
+const TextSpacingPanel = dynamic(
+  () => import("@/components/accessibility/text-spacing-panel").then((m) => m.TextSpacingPanel),
+  { loading: () => <PanelSkeleton /> },
+);
+const HeadingsResults = dynamic(
+  () => import("@/components/accessibility/headings-results").then((m) => m.HeadingsResults),
+  { loading: () => <PanelSkeleton height="h-40" /> },
+);
+const TargetsPanel = dynamic(() => import("@/components/accessibility/targets-panel").then((m) => m.TargetsPanel), {
+  loading: () => <PanelSkeleton />,
+});
+const TargetsPreview = dynamic(
+  () => import("@/components/accessibility/targets-preview").then((m) => m.TargetsPreview),
+  { loading: () => <PanelSkeleton /> },
+);
+const MotionResults = dynamic(() => import("@/components/accessibility/motion-results").then((m) => m.MotionResults), {
+  loading: () => <PanelSkeleton />,
+});
 
 const tabs = ["contrast", "vision", "readability", "targets", "motion"] as const satisfies readonly A11yTab[];
 /** Tabs only Advanced mode shows. Their results are still in the report, which is the same in both modes. */
