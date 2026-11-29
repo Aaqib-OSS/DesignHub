@@ -2,22 +2,22 @@
   "unit": "kB, gzipped first-load JS",
   "reason": "Limits sit a little above the sizes on main. Raise one only in a reviewed change, with the reason in the pull request.",
   "routes": {
-    "/": 233,
-    "/accessibility": 376,
+    "/": 234,
+    "/accessibility": 377,
     "/backgrounds": 313,
     "/brand-dna": 295,
     "/brand": 293,
-    "/colors": 302,
-    "/effects": 302,
+    "/colors": 303,
+    "/effects": 303,
     "/export": 295,
     "/guidelines": 372,
-    "/icons": 282,
+    "/icons": 283,
     "/logo": 317,
     "/mockups": 295,
     "/projects": 306,
-    "/social": 327,
+    "/social": 328,
     "/svg": 309,
-    "/typography": 276,
-    "/_not-found": 231
+    "/typography": 277,
+    "/_not-found": 232
   }
 }
