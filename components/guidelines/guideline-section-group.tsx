@@ -2,6 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 
+import { useI18n } from "@/components/layout/locale-provider";
 import { Switch } from "@/components/ui/switch";
 import {
   includedCount,
@@ -37,6 +38,7 @@ export function GuidelineSectionGroup({
   onTogglePage,
   onToggleSection,
 }: Props) {
+  const { t } = useI18n();
   const { section, pages } = group;
   const listId = `guideline-section-${section.toLowerCase()}`;
   const sectionOn = isSectionOn(pages, excluded);
@@ -49,7 +51,7 @@ export function GuidelineSectionGroup({
           type="button"
           aria-expanded={open}
           aria-controls={listId}
-          title={`${on} of ${pages.length} pages on`}
+          title={t("guidelines.section.pagesOn", { on, total: pages.length })}
           onClick={() => onOpenChange(!open)}
           className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 text-left text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-raised"
         >
@@ -65,19 +67,17 @@ export function GuidelineSectionGroup({
             <span aria-hidden>
               {on}/{pages.length}
             </span>
-            <span className="sr-only">
-              {on} of {pages.length} pages on
-            </span>
+            <span className="sr-only">{t("guidelines.section.pagesOn", { on, total: pages.length })}</span>
           </span>
         </button>
         <Switch
           checked={sectionOn}
           onCheckedChange={(checked) => onToggleSection(switchableIds(pages), checked)}
-          aria-label={`Include ${section} section`}
+          aria-label={t("guidelines.section.includeSection", { section })}
         />
       </div>
       {open ? (
-        <ol id={listId} aria-label={`${section} pages`} className="flex flex-col gap-1">
+        <ol id={listId} aria-label={t("guidelines.section.pages", { section })} className="flex flex-col gap-1">
           {pages.map((page) => {
             const number = numbers.get(page.id);
             return (
@@ -101,7 +101,7 @@ export function GuidelineSectionGroup({
                 <Switch
                   checked={number !== undefined}
                   onCheckedChange={() => onTogglePage(page.id)}
-                  aria-label={`Include ${page.title}`}
+                  aria-label={t("guidelines.section.include", { title: page.title })}
                   disabled={page.id === LOCKED_PAGE_ID}
                 />
               </li>

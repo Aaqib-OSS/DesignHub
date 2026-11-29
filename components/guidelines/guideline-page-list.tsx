@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 
+import { useI18n } from "@/components/layout/locale-provider";
 import { GuidelineSectionGroup } from "@/components/guidelines/guideline-section-group";
 import { guidelinePages } from "@/lib/guidelines/registry";
 import { groupPagesBySection, pageNumbers } from "@/lib/guidelines/sections";
@@ -11,6 +12,7 @@ import { useGuidelinesStore } from "@/store/guidelines-store";
 const groups = groupPagesBySection(guidelinePages);
 
 export function GuidelinePageList() {
+  const { t } = useI18n();
   const selected = useGuidelinesStore((state) => state.selected);
   const excluded = useGuidelinesStore((state) => state.excluded);
   const select = useGuidelinesStore((state) => state.select);
@@ -20,7 +22,7 @@ export function GuidelinePageList() {
   const numbers = useMemo(() => pageNumbers(guidelinePages, excluded), [excluded]);
 
   return (
-    <ul className="flex flex-col gap-2" aria-label="Page sections">
+    <ul className="flex flex-col gap-2" aria-label={t("guidelines.pages.sections")}>
       {groups.map((group) => (
         <GuidelineSectionGroup
           key={group.section}

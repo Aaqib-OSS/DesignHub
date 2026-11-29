@@ -45,12 +45,12 @@ export function GuidelinesWorkspace() {
       id="guidelines"
       controls={
         <>
-          <Panel title="Pages" description="Switch pages off to leave them out of the book.">
+          <Panel title={t("guidelines.pages.title")} description={t("guidelines.pages.description")}>
             <ToggleGroup
               type="single"
               value={mode}
               onValueChange={(value) => value && setMode(value as BrandMode)}
-              aria-label="Book theme"
+              aria-label={t("guidelines.bookTheme")}
               className="w-full"
             >
               <ToggleGroupItem value="light" className="flex-1">
@@ -63,12 +63,12 @@ export function GuidelinesWorkspace() {
             <GuidelinePageList />
           </Panel>
           {page?.id === "cover" && (
-            <Panel title="Cover style" description="The layout of the first page of the book.">
+            <Panel title={t("guidelines.cover.title")} description={t("guidelines.cover.description")}>
               <ToggleGroup
                 type="single"
                 value={coverStyle}
                 onValueChange={(value) => value && setCoverStyle(value as CoverStyle)}
-                aria-label="Cover style"
+                aria-label={t("guidelines.cover.title")}
                 className="w-full"
               >
                 {coverStyles.map((item) => (
@@ -85,10 +85,14 @@ export function GuidelinesWorkspace() {
       }
       preview={
         svg && page ? (
-          <SvgPreviewCanvas svg={svg} label={`${page.title} page`} defaultBackdrop="checker" />
+          <SvgPreviewCanvas
+            svg={svg}
+            label={t("guidelines.preview.label", { title: page.title })}
+            defaultBackdrop="checker"
+          />
         ) : (
           <div className="flex min-h-80 flex-1 items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground">
-            Pick a page.
+            {t("guidelines.pages.pick")}
           </div>
         )
       }

@@ -2,6 +2,7 @@
 
 import { Plus, X } from "lucide-react";
 
+import { useI18n } from "@/components/layout/locale-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,6 +13,7 @@ import type { BrandValue } from "@/types/brand";
 
 /** Edits the mission and values in the brand profile; the Mission & Values page reads them from there. */
 export function GuidelineMissionPanel() {
+  const { t } = useI18n();
   const mission = useBrandStore((state) => state.profile.mission);
   const updateMission = useBrandStore((state) => state.updateMission);
 
@@ -21,9 +23,9 @@ export function GuidelineMissionPanel() {
   const addValue = () => updateMission({ values: [...mission.values, { title: "New value", description: "" }] });
 
   return (
-    <Panel title="Mission & values" description="Saved to the brand profile.">
+    <Panel title={t("guidelines.mission.title")} description={t("guidelines.savedToProfile")}>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="mission-statement">Mission statement</Label>
+        <Label htmlFor="mission-statement">{t("guidelines.mission.statement")}</Label>
         <Textarea
           id="mission-statement"
           value={mission.statement}
@@ -34,16 +36,16 @@ export function GuidelineMissionPanel() {
       </div>
       {mission.values.map((value, i) => (
         <fieldset key={i} className="flex flex-col gap-1.5">
-          <legend className="sr-only">Value {i + 1}</legend>
+          <legend className="sr-only">{t("guidelines.mission.valueN", { number: i + 1 })}</legend>
           <div className="flex items-center gap-2">
             <Label htmlFor={`mission-value-${i}`} className="sr-only">
-              Value {i + 1} name
+              {t("guidelines.mission.valueName", { number: i + 1 })}
             </Label>
             <Input
               id={`mission-value-${i}`}
               value={value.title}
               maxLength={40}
-              placeholder={`Value ${i + 1}`}
+              placeholder={t("guidelines.mission.valueN", { number: i + 1 })}
               onChange={(event) => setValue(i, { title: event.target.value })}
               className="h-8 text-sm"
             />
@@ -51,20 +53,22 @@ export function GuidelineMissionPanel() {
               variant="ghost"
               size="icon"
               onClick={() => removeValue(i)}
-              aria-label={`Remove ${value.title || `value ${i + 1}`}`}
+              aria-label={t("guidelines.mission.remove", {
+                name: value.title || t("guidelines.mission.valueLower", { number: i + 1 }),
+              })}
               className="size-8 shrink-0"
             >
               <X />
             </Button>
           </div>
           <Label htmlFor={`mission-value-${i}-description`} className="sr-only">
-            Value {i + 1} description
+            {t("guidelines.mission.valueDescription", { number: i + 1 })}
           </Label>
           <Textarea
             id={`mission-value-${i}-description`}
             value={value.description}
             maxLength={160}
-            placeholder="One or two short sentences."
+            placeholder={t("guidelines.mission.descriptionPlaceholder")}
             onChange={(event) => setValue(i, { description: event.target.value })}
             className="min-h-14 text-sm"
           />
@@ -72,7 +76,7 @@ export function GuidelineMissionPanel() {
       ))}
       {mission.values.length < MAX_BRAND_VALUES ? (
         <Button variant="outline" size="sm" onClick={addValue}>
-          <Plus /> Add value
+          <Plus /> {t("guidelines.mission.add")}
         </Button>
       ) : null}
     </Panel>

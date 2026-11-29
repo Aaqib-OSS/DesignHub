@@ -38,12 +38,12 @@ export function GuidelineVoicePanel() {
   );
 
   return (
-    <Panel title="Voice & tone" description="Saved to the brand profile.">
-      {listField("personality", t("brandDna.personality"), "Three or four words, comma separated.")}
-      {listField("dos", "Do", "Comma separated.")}
-      {listField("donts", "Don't", "Comma separated.")}
+    <Panel title={t("guidelines.voice.title")} description={t("guidelines.savedToProfile")}>
+      {listField("personality", t("guidelines.voice.personality"), t("guidelines.voice.personalityHint"))}
+      {listField("dos", t("guidelines.voice.do"), t("guidelines.voice.commaSeparated"))}
+      {listField("donts", t("guidelines.voice.dont"), t("guidelines.voice.commaSeparated"))}
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="voice-sample">Sample copy</Label>
+        <Label htmlFor="voice-sample">{t("guidelines.voice.sample")}</Label>
         <Textarea
           id="voice-sample"
           value={voice.sample}

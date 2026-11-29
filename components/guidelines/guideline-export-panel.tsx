@@ -31,9 +31,9 @@ export function GuidelineExportPanel({ ctx, pages, page, svg }: Props) {
         new Blob([pdf.slice().buffer], { type: "application/pdf" }),
         `${slugify(ctx.brand.name)}-brand-guidelines.pdf`,
       );
-      toast.success("Brand book ready");
+      toast.success(t("guidelines.export.bookReady"));
     } catch {
-      toast.error("Export failed in this browser.");
+      toast.error(t("command.exportFailed"));
     } finally {
       setProgress(null);
     }
@@ -48,11 +48,11 @@ export function GuidelineExportPanel({ ctx, pages, page, svg }: Props) {
         new Blob([zip.slice().buffer], { type: "application/zip" }),
         `${slugify(ctx.brand.name)}-brand-site.zip`,
       );
-      toast.success("Website ready", {
-        description: "Unzip it and open index.html, or upload the folder to any host.",
+      toast.success(t("guidelines.export.websiteReady"), {
+        description: t("guidelines.export.websiteDescription"),
       });
     } catch {
-      toast.error("Export failed in this browser.");
+      toast.error(t("command.exportFailed"));
     } finally {
       setSiteBusy(false);
     }
@@ -67,11 +67,11 @@ export function GuidelineExportPanel({ ctx, pages, page, svg }: Props) {
         new Blob([zip.slice().buffer], { type: "application/zip" }),
         `${slugify(ctx.brand.name)}-brand-markdown.zip`,
       );
-      toast.success("Markdown ready", {
-        description: "Unzip it and open brand-guidelines.md. The images use relative paths.",
+      toast.success(t("guidelines.export.markdownReady"), {
+        description: t("guidelines.export.markdownDescription"),
       });
     } catch {
-      toast.error("Export failed in this browser.");
+      toast.error(t("command.exportFailed"));
     } finally {
       setMarkdownBusy(false);
     }
@@ -86,9 +86,9 @@ export function GuidelineExportPanel({ ctx, pages, page, svg }: Props) {
         new Blob([image.bytes.slice().buffer], { type: "image/png" }),
         `${slugify(ctx.brand.name)}-guidelines-${page.id}.png`,
       );
-      toast.success("Download ready");
+      toast.success(t("command.downloadReady"));
     } catch {
-      toast.error("Export failed in this browser.");
+      toast.error(t("command.exportFailed"));
     } finally {
       setBusy(false);
     }
@@ -98,16 +98,16 @@ export function GuidelineExportPanel({ ctx, pages, page, svg }: Props) {
     <>
       <h2 className="text-sm font-medium">{t("colors.tab.export")}</h2>
       <p className="text-xs text-muted-foreground">
-        {ctx.contents.length} pages. Every page updates live from the brand.
+        {t("guidelines.export.pagesLive", { count: ctx.contents.length })}
       </p>
       <Button onClick={downloadBook} disabled={progress !== null || pages.length === 0}>
         {progress !== null ? <Loader2 className="animate-spin" /> : <FileText />}
-        {progress !== null ? `Rendering ${progress}%` : "Brand book (PDF)"}
+        {progress !== null ? t("guidelines.export.rendering", { percent: progress }) : t("guidelines.export.bookPdf")}
       </Button>
       {progress !== null ? (
         <div
           role="progressbar"
-          aria-label="Brand book export"
+          aria-label={t("guidelines.export.progressLabel")}
           aria-valuenow={progress}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -117,13 +117,13 @@ export function GuidelineExportPanel({ ctx, pages, page, svg }: Props) {
         </div>
       ) : null}
       <Button variant="outline" onClick={downloadSite} disabled={siteBusy || pages.length === 0}>
-        {siteBusy ? <Loader2 className="animate-spin" /> : <Globe />} Download website
+        {siteBusy ? <Loader2 className="animate-spin" /> : <Globe />} {t("guidelines.export.downloadWebsite")}
       </Button>
       <Button variant="outline" onClick={downloadMarkdown} disabled={markdownBusy || pages.length === 0}>
         {markdownBusy ? <Loader2 className="animate-spin" /> : <FileCode2 />} {t("a11y.report.downloadMarkdown")}
       </Button>
       <Button variant="outline" onClick={downloadPage} disabled={!svg || busy}>
-        {busy ? <Loader2 className="animate-spin" /> : <ImageDown />} This page (PNG)
+        {busy ? <Loader2 className="animate-spin" /> : <ImageDown />} {t("guidelines.export.thisPagePng")}
       </Button>
     </>
   );
