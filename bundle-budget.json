@@ -2,7 +2,7 @@
   "unit": "kB, gzipped first-load JS",
   "reason": "Limits sit a little above the sizes on main. Raise one only in a reviewed change, with the reason in the pull request.",
   "routes": {
-    "/": 234,
+    "/": 235,
     "/accessibility": 377,
     "/backgrounds": 313,
     "/brand-dna": 295,

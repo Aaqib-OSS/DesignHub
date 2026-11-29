@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The Brand DNA, Export Engine, Brand Guidelines, Background Studio, canvas and shared UI labels (about 230 hard-coded texts) are messages now, in Spanish, French and Hindi too; the three folders left in `hardcoded-baseline.json` are Typography, Effects and Accessibility (labels the checker did not see before it learned the `label` and `description` props).
+- A test that the command palette's code (cmdk) is not in a page's first scripts and comes down with the first Ctrl+K.
 - The Typography Studio, Effects Lab and Accessibility Lab labels are messages now (about 240 hard-coded texts moved), in Spanish, French and Hindi too.
 - `pnpm check:hardcoded:ratchet` (in CI): `hardcoded-baseline.json` holds the count of literal English per folder, and the check fails when it grows or when a lower count is not written down.
 - Importing a project file marks the projects that are already here and lets you skip them or replace them (the replaced project keeps its history).
@@ -38,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The Accessibility Lab loads the panels of a tab when it is first opened (`/accessibility` 394.1 to 373.0 kB gzipped), and the Export Engine loads its ready-made asset cards after the token tools (`/export` 384.4 to 292.4 kB).
 - Every component file imports the area whose messages it uses (the Icon, Logo, Mockup, Social and SVG components did it through their workspace before).
 - The Storage clear test checks that the app shell's cache is gone, as the runtime cache can fill again at once.
 - The Colors, Projects and Brand English messages load with the code that uses them, and Spanish, French and Hindi are split the same way (a core and a part per area): a person reading another language downloads a studio's messages with the studio. Every route's first load is smaller again (the home page is 239 kB gzipped).
