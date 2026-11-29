@@ -4,6 +4,7 @@ import { KeyRound, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "@/lib/toast";
 
+import { useI18n } from "@/components/layout/locale-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -54,6 +55,7 @@ export function AiKeyPanel({
   images: DnaImage[];
   onChange: () => void;
 }) {
+  const { t } = useI18n();
   const config = PROVIDERS[provider];
   const [stored, setStored] = useState<StoredAiKey | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -92,20 +94,18 @@ export function AiKeyPanel({
   async function save() {
     const baseUrl = config.endpointField ? (cleanBaseUrl(draftUrl) ?? undefined) : undefined;
     if (config.endpointField && !baseUrl) {
-      toast.error("That endpoint can't be used.", {
-        description: "Use an https address, or http on this device (localhost). No credentials, query or fragment.",
-      });
+      toast.error(t("brandDna.ai.endpointInvalid"), { description: t("brandDna.ai.endpointInvalidHint") });
       return;
     }
     const local = isLocalBaseUrl(baseUrl);
     const key = draftKey.trim() ? cleanAiKey(draftKey) : local ? "" : null;
     if (key === null) {
-      toast.error("That doesn't look like an API key.", { description: "Paste it without spaces or line breaks." });
+      toast.error(t("brandDna.ai.keyInvalid"), { description: t("brandDna.ai.keyInvalidHint") });
       return;
     }
     const model = draftModel.trim() ? cleanModelName(draftModel) : config.endpointField ? null : undefined;
     if (model === null) {
-      toast.error("That doesn't look like a model name.", { description: "Use letters, digits and . : / @ _ -" });
+      toast.error(t("brandDna.ai.modelInvalid"), { description: t("brandDna.ai.modelInvalidHint") });
       return;
     }
     const value: StoredAiKey = { key, reviewed: false, ...(model ? { model } : {}), ...(baseUrl ? { baseUrl } : {}) };
@@ -113,14 +113,14 @@ export function AiKeyPanel({
     setStored(value);
     setEditModel(value.model ?? "");
     setDraftKey("");
-    toast.success("Saved in this browser");
+    toast.success(t("brandDna.ai.saved"));
   }
 
   async function remove() {
     await removeAiKey(config.storage);
     setStored(null);
     setEditModel("");
-    toast.success("Removed", { description: "The connection and your review were deleted from this browser." });
+    toast.success(t("brandDna.ai.removed"), { description: t("brandDna.ai.removedHint") });
     onChange();
   }
 
@@ -137,7 +137,7 @@ export function AiKeyPanel({
     if (!stored) return;
     const model = editModel.trim() ? cleanModelName(editModel) : undefined;
     if (model === null || (config.endpointField && !model)) {
-      toast.error("That doesn't look like a model name.", { description: "Use letters, digits and . : / @ _ -" });
+      toast.error(t("brandDna.ai.modelInvalid"), { description: t("brandDna.ai.modelInvalidHint") });
       return;
     }
     const value: StoredAiKey = { key: stored.key, reviewed: false, ...(model ? { model } : {}) };
@@ -150,42 +150,39 @@ export function AiKeyPanel({
   const modelChanged = (stored?.model ?? "") !== editModel.trim();
   return (
     <div className="flex flex-col gap-3 rounded-md border p-3 text-xs">
-      <p className="text-muted-foreground">
-        Uses the {config.api}. Your key stays in this browser (IndexedDB). It is never added to exports, project files
-        or share links, and is sent only to the provider you chose.
-      </p>
+      <p className="text-muted-foreground">{t("brandDna.ai.uses", { api: config.api })}</p>
       {stored ? (
         <>
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-2 font-medium">
               <KeyRound className="size-3.5" />
-              {stored.key ? `Key saved (ends in ${stored.key.slice(-4)})` : "Saved (no key, local server)"}
+              {stored.key ? t("brandDna.ai.keySaved", { last: stored.key.slice(-4) }) : t("brandDna.ai.savedNoKey")}
             </span>
             <Button variant="outline" size="sm" onClick={() => void remove()}>
-              <Trash2 /> Remove key
+              <Trash2 /> {t("brandDna.ai.removeKey")}
             </Button>
           </div>
           <div className="flex items-end gap-2">
             <div className="flex flex-1 flex-col gap-1">
-              <Label htmlFor={`ai-model-${provider}`}>Model</Label>
+              <Label htmlFor={`ai-model-${provider}`}>{t("brandDna.ai.model")}</Label>
               <Input
                 id={`ai-model-${provider}`}
                 value={editModel}
-                placeholder={provider === "anthropic" ? AI_MODEL : "Model name"}
+                placeholder={provider === "anthropic" ? AI_MODEL : t("brandDna.ai.modelName")}
                 autoComplete="off"
                 spellCheck={false}
                 onChange={(event) => setEditModel(event.target.value)}
               />
             </div>
             <Button variant="outline" size="sm" disabled={!modelChanged} onClick={() => void changeModel()}>
-              Change model
+              {t("brandDna.ai.changeModel")}
             </Button>
           </div>
           {stored.reviewed ? (
-            <p className="text-muted-foreground">You have reviewed what is sent. Removing the key resets that.</p>
+            <p className="text-muted-foreground">{t("brandDna.ai.reviewed")}</p>
           ) : (
-            <div className="flex flex-col gap-2" role="group" aria-label="What will be sent">
-              <p className="font-medium">Before the first request, this is exactly what is sent:</p>
+            <div className="flex flex-col gap-2" role="group" aria-label={t("brandDna.ai.sentGroup")}>
+              <p className="font-medium">{t("brandDna.ai.beforeFirst")}</p>
               {preview ? (
                 <>
                   <ul className="flex flex-wrap gap-2">
@@ -194,26 +191,27 @@ export function AiKeyPanel({
                         {/* eslint-disable-next-line @next/next/no-img-element -- the downscaled copy that is sent */}
                         <img
                           src={`data:image/png;base64,${item.base64}`}
-                          alt={`Downscaled copy of ${item.name}, as sent`}
+                          alt={t("brandDna.ai.downscaled", { name: item.name })}
                           className="size-full object-contain"
                         />
                       </li>
                     ))}
                   </ul>
                   <p className="text-muted-foreground">
-                    Instructions: {preview.prompt} Model: {preview.model}. Sent to: {preview.host}. File names are not
-                    sent.
+                    {t("brandDna.ai.requestDetails", {
+                      prompt: preview.prompt,
+                      model: preview.model,
+                      host: preview.host,
+                    })}
                   </p>
                   <Button size="sm" onClick={() => void approve()}>
-                    Send these images when I analyze
+                    {t("brandDna.ai.sendImages")}
                   </Button>
                 </>
               ) : (
-                <p className="text-muted-foreground">Upload an image to see what would be sent.</p>
+                <p className="text-muted-foreground">{t("brandDna.ai.uploadToSee")}</p>
               )}
-              <p className="text-muted-foreground">
-                Until you agree, the on-device result is shown and nothing is sent.
-              </p>
+              <p className="text-muted-foreground">{t("brandDna.ai.untilAgree")}</p>
             </div>
           )}
         </>
@@ -221,7 +219,7 @@ export function AiKeyPanel({
         <div className="flex flex-col gap-2">
           {config.endpointField ? (
             <>
-              <Label htmlFor="ai-endpoint">Endpoint</Label>
+              <Label htmlFor="ai-endpoint">{t("brandDna.ai.endpoint")}</Label>
               <Input
                 id="ai-endpoint"
                 value={draftUrl}
@@ -230,28 +228,28 @@ export function AiKeyPanel({
                 placeholder={DEFAULT_OPENAI_BASE_URL}
                 onChange={(event) => setDraftUrl(event.target.value)}
               />
-              <p className="text-muted-foreground">
-                A local server such as Ollama works too: http://localhost:11434/v1 needs no key.
-              </p>
+              <p className="text-muted-foreground">{t("brandDna.ai.localServer")}</p>
             </>
           ) : null}
-          <Label htmlFor="ai-draft-model">{config.endpointField ? "Model" : "Model (optional)"}</Label>
+          <Label htmlFor="ai-draft-model">
+            {config.endpointField ? t("brandDna.ai.model") : t("brandDna.ai.modelOptional")}
+          </Label>
           <Input
             id="ai-draft-model"
             value={draftModel}
             autoComplete="off"
             spellCheck={false}
-            placeholder={provider === "anthropic" ? AI_MODEL : "Model name"}
+            placeholder={provider === "anthropic" ? AI_MODEL : t("brandDna.ai.modelName")}
             onChange={(event) => setDraftModel(event.target.value)}
           />
-          <Label htmlFor="ai-key">API key</Label>
+          <Label htmlFor="ai-key">{t("brandDna.ai.apiKey")}</Label>
           <Input
             id="ai-key"
             type="password"
             autoComplete="off"
             spellCheck={false}
             value={draftKey}
-            placeholder="Paste your key"
+            placeholder={t("brandDna.ai.pasteKey")}
             onChange={(event) => setDraftKey(event.target.value)}
           />
           <Button
@@ -259,7 +257,7 @@ export function AiKeyPanel({
             onClick={() => void save()}
             disabled={config.endpointField ? !draftModel.trim() : !draftKey.trim()}
           >
-            Save key in this browser
+            {t("brandDna.ai.saveKey")}
           </Button>
         </div>
       )}

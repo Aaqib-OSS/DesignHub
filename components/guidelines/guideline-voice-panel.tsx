@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/components/layout/locale-provider";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Panel } from "@/components/ui/panel";
@@ -15,6 +16,7 @@ const toList = (value: string) =>
 
 /** Edits the brand voice in the brand profile; the Voice & Tone page reads it from there. */
 export function GuidelineVoicePanel() {
+  const { t } = useI18n();
   const voice = useBrandStore((state) => state.profile.voice);
   const updateVoice = useBrandStore((state) => state.updateVoice);
 
@@ -37,7 +39,7 @@ export function GuidelineVoicePanel() {
 
   return (
     <Panel title="Voice & tone" description="Saved to the brand profile.">
-      {listField("personality", "Personality", "Three or four words, comma separated.")}
+      {listField("personality", t("brandDna.personality"), "Three or four words, comma separated.")}
       {listField("dos", "Do", "Comma separated.")}
       {listField("donts", "Don't", "Comma separated.")}
       <div className="flex flex-col gap-1.5">

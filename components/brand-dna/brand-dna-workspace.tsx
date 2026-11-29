@@ -74,7 +74,7 @@ export function BrandDnaWorkspace() {
       setStatus({ kind: "idle" });
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;
-      setStatus({ kind: "error", message: error instanceof Error ? error.message : "Analysis failed." });
+      setStatus({ kind: "error", message: error instanceof Error ? error.message : t("brandDna.analysisFailed") });
     }
   }
 
@@ -90,9 +90,9 @@ export function BrandDnaWorkspace() {
     const messages: string[] = [];
     if (files.length > room) {
       messages.push(
-        `You can combine up to ${MAX_DNA_IMAGES} images. ${
-          room > 0 ? `Added the first ${room}. Remove` : "Remove"
-        } one to add another.`,
+        room > 0
+          ? t("brandDna.limit.some", { max: MAX_DNA_IMAGES, room })
+          : t("brandDna.limit.none", { max: MAX_DNA_IMAGES }),
       );
     }
     const loaded: DnaImage[] = [];
@@ -100,9 +100,7 @@ export function BrandDnaWorkspace() {
       try {
         loaded.push({ ...(await loadDnaImage(file)), ignoreBackground });
       } catch (error) {
-        messages.push(
-          `${file.name}: ${error instanceof Error ? error.message : "This browser couldn't read that image."}`,
-        );
+        messages.push(`${file.name}: ${error instanceof Error ? error.message : t("brandDna.readFailed")}`);
       }
     }
     setNotice(messages.length > 0 ? messages.join(" ") : null);
@@ -151,9 +149,9 @@ export function BrandDnaWorkspace() {
     const before = applyBrandDna(dna);
     // History loads on apply, so it stays out of the studio's first load.
     void import("@/lib/projects/versions").then(({ checkpoint }) => checkpoint("brand-dna", before));
-    toast.success("Brand DNA applied", {
-      description: "Palette, fonts, radius and personality were updated.",
-      action: { label: "Undo", onClick: () => applySnapshot(before) },
+    toast.success(t("brandDna.applied"), {
+      description: t("brandDna.appliedHint"),
+      action: { label: t("common.undo"), onClick: () => applySnapshot(before) },
     });
   }
 
@@ -166,12 +164,10 @@ export function BrandDnaWorkspace() {
       controls={
         <>
           <Panel
-            title="Source images"
-            description={`A logo, product shot or up to ${MAX_DNA_IMAGES} moodboard images, combined by area. ${
-              provider.local
-                ? "They never leave your device."
-                : "With the AI provider, only a small downscaled copy is sent, after you approve it."
-            }`}
+            title={t("brandDna.sources.title")}
+            description={t(provider.local ? "brandDna.sources.local" : "brandDna.sources.remote", {
+              max: MAX_DNA_IMAGES,
+            })}
           >
             <button
               type="button"
@@ -194,10 +190,10 @@ export function BrandDnaWorkspace() {
               <ImageUp className="size-5" />
               <span>
                 {images.length === 0
-                  ? "Drop, paste or click to upload"
-                  : `Add images (${images.length} of ${MAX_DNA_IMAGES})`}
+                  ? t("brandDna.drop")
+                  : t("brandDna.addImages", { used: images.length, max: MAX_DNA_IMAGES })}
               </span>
-              <span className="text-[11px] text-subtle-foreground">PNG, JPEG, WebP, GIF, AVIF or SVG, up to 10 MB</span>
+              <span className="text-[11px] text-subtle-foreground">{t("brandDna.formats")}</span>
             </button>
             <input
               ref={inputRef}
@@ -206,7 +202,7 @@ export function BrandDnaWorkspace() {
               accept={ACCEPTED_IMAGES.join(",")}
               className="sr-only"
               tabIndex={-1}
-              aria-label="Source images"
+              aria-label={t("brandDna.sources.title")}
               onChange={(event) => {
                 void upload([...(event.target.files ?? [])]);
                 event.target.value = "";
@@ -218,7 +214,7 @@ export function BrandDnaWorkspace() {
               </p>
             ) : null}
             {images.length > 0 ? (
-              <ul aria-label="Uploaded images" className="flex flex-col gap-2">
+              <ul aria-label={t("brandDna.uploaded")} className="flex flex-col gap-2">
                 {images.map((item) => (
                   <li key={item.id} className="flex items-center gap-3 rounded-md border p-2">
                     <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded bg-checker">
@@ -236,7 +232,7 @@ export function BrandDnaWorkspace() {
                           onCheckedChange={(value) => setImageBackground(item.id, value)}
                         />
                         <Label htmlFor={`dna-ignore-${item.id}`} className="text-[11px] font-normal whitespace-nowrap">
-                          Ignore background
+                          {t("brandDna.ignoreBackground")}
                         </Label>
                       </div>
                     </div>
@@ -244,7 +240,7 @@ export function BrandDnaWorkspace() {
                       variant="ghost"
                       size="icon"
                       className="size-8"
-                      aria-label={`Remove ${item.name}`}
+                      aria-label={t("brandDna.removeImage", { name: item.name })}
                       onClick={() => remove(item.id)}
                     >
                       <X />
@@ -254,18 +250,15 @@ export function BrandDnaWorkspace() {
               </ul>
             ) : null}
             {images.length > 0 ? (
-              <p className="text-[11px] text-subtle-foreground">
-                Ignore background leaves a flat backdrop, like the white behind a logo, out of that image&apos;s
-                palette.
-              </p>
+              <p className="text-[11px] text-subtle-foreground">{t("brandDna.ignoreBackgroundHelp")}</p>
             ) : null}
           </Panel>
-          <Panel title="Provider">
+          <Panel title={t("brandDna.provider.title")}>
             {choosingProvider ? (
               <div
                 ref={providersRef}
                 role="radiogroup"
-                aria-label="Analysis provider"
+                aria-label={t("brandDna.provider.label")}
                 className="flex flex-col gap-1.5"
               >
                 {dnaProviders.map((item) => (
@@ -286,8 +279,8 @@ export function BrandDnaWorkspace() {
                   >
                     <span className="flex items-center gap-2 text-sm font-medium">
                       {item.label}
-                      {item.local ? <Badge variant="success">Private</Badge> : null}
-                      {item.mocked ? <Badge variant="warning">Sample data</Badge> : null}
+                      {item.local ? <Badge variant="success">{t("brandDna.private")}</Badge> : null}
+                      {item.mocked ? <Badge variant="warning">{t("brandDna.sample")}</Badge> : null}
                     </span>
                     <span className="text-xs text-muted-foreground">{item.description}</span>
                   </button>
@@ -298,17 +291,15 @@ export function BrandDnaWorkspace() {
                 <div className="flex min-w-0 flex-col gap-1">
                   <span className="flex flex-wrap items-center gap-2 text-sm font-medium">
                     {provider.label}
-                    {provider.local ? <Badge variant="success">Private</Badge> : null}
-                    {provider.mocked ? <Badge variant="warning">Sample data</Badge> : null}
+                    {provider.local ? <Badge variant="success">{t("brandDna.private")}</Badge> : null}
+                    {provider.mocked ? <Badge variant="warning">{t("brandDna.sample")}</Badge> : null}
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    {provider.local
-                      ? "Your images stay on this device."
-                      : "Choose what is sent, and where, below before the first request."}
+                    {provider.local ? t("brandDna.provider.local") : t("brandDna.provider.remote")}
                   </span>
                 </div>
                 <Button variant="outline" size="sm" onClick={() => setChoosingProvider(true)}>
-                  Change provider
+                  {t("brandDna.provider.change")}
                 </Button>
               </div>
             )}
@@ -333,20 +324,26 @@ export function BrandDnaWorkspace() {
                   className="relative flex min-h-24 items-center justify-center overflow-hidden rounded-md bg-checker"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- local object URL */}
-                  <img src={item.url} alt={`Uploaded ${item.name}`} className="max-h-full max-w-full object-contain" />
+                  <img
+                    src={item.url}
+                    alt={t("brandDna.preview.uploaded", { name: item.name })}
+                    className="max-h-full max-w-full object-contain"
+                  />
                 </div>
               ))}
             </div>
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
               <Sparkles className="size-6 text-brand" />
-              <p className="max-w-sm">
-                Upload an image to extract its colors, mood and a matching type pairing, then apply them to your brand.
-              </p>
+              <p className="max-w-sm">{t("brandDna.preview.empty")}</p>
             </div>
           )}
           {running ? (
-            <ol aria-live="polite" aria-label="Analysis progress" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <ol
+              aria-live="polite"
+              aria-label={t("brandDna.progress")}
+              className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+            >
               {dnaStages.map((stage, i) => (
                 <li
                   key={stage.id}
@@ -369,13 +366,21 @@ export function BrandDnaWorkspace() {
           ) : null}
           {dna ? (
             <div className="flex flex-col gap-2">
-              <div className="flex h-12 overflow-hidden rounded-md border" aria-label="Extracted palette" role="img">
+              <div
+                className="flex h-12 overflow-hidden rounded-md border"
+                aria-label={t("brandDna.palette")}
+                role="img"
+              >
                 {dna.colors.map((color, i) => (
                   <span key={i} style={{ background: color.hex, flexGrow: Math.max(0.08, color.weight) }} />
                 ))}
               </div>
               <p className="text-xs text-muted-foreground">
-                {dna.mood} · {Math.round(dna.confidence * 100)}% confidence · {dna.notes.join(" ")}
+                {t("brandDna.summary", {
+                  mood: dna.mood,
+                  percent: Math.round(dna.confidence * 100),
+                  notes: dna.notes.join(" "),
+                })}
               </p>
             </div>
           ) : null}
@@ -394,12 +399,12 @@ export function BrandDnaWorkspace() {
               <DnaResultEditor dna={dna} onChange={setDna} images={images} />
               <div className="flex gap-2">
                 <Button className="flex-1" onClick={apply}>
-                  <Sparkles /> Apply to brand
+                  <Sparkles /> {t("brandDna.apply")}
                 </Button>
                 <Button
                   variant="outline"
                   size="icon"
-                  aria-label="Analyze again"
+                  aria-label={t("brandDna.analyzeAgain")}
                   onClick={() => void analyze(images)}
                   disabled={images.length === 0 || running}
                 >
@@ -409,7 +414,7 @@ export function BrandDnaWorkspace() {
             </>
           ) : (
             <p className="text-sm text-muted-foreground">
-              {running ? "Analyzing..." : "Results appear here, ready to edit before you apply them."}
+              {running ? t("brandDna.analyzing") : t("brandDna.resultsHint")}
             </p>
           )}
         </>
