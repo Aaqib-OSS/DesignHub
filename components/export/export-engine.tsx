@@ -5,7 +5,6 @@ import "@/lib/i18n/areas/brand";
 import dynamic from "next/dynamic";
 import { useRef } from "react";
 
-import { AssetExports } from "@/components/export/asset-exports";
 import { TokenOutput } from "@/components/export/token-output";
 import { TokenPreview } from "@/components/export/token-preview";
 import { TokenSettingsPanel } from "@/components/export/token-settings";
@@ -18,6 +17,12 @@ const BrandAssetExports = dynamic(
   () => import("@/components/export/brand-asset-exports").then((m) => m.BrandAssetExports),
   { ssr: false, loading: () => <div className="h-64 animate-pulse rounded-lg border bg-surface-raised" /> },
 );
+
+// Ready-made files from the other studios: their generators and the accessibility report come down after the token tools.
+const AssetExports = dynamic(() => import("@/components/export/asset-exports").then((m) => m.AssetExports), {
+  ssr: false,
+  loading: () => <div className="h-64 animate-pulse rounded-lg border bg-surface-raised motion-reduce:animate-none" />,
+});
 
 export function ExportEngine() {
   const { t } = useI18n();
