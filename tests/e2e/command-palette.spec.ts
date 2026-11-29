@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { hydrated } from "./storage";
 
 /** The palette is short until something is typed, and remembers what was chosen. */
 test("the palette opens short, remembers a choice and shows the rest as you type", async ({ page }) => {
@@ -81,4 +82,30 @@ test.describe("on a phone", () => {
     await expect(page.locator("#studio-output")).toBeVisible();
     await expect(page.locator("#studio-preview")).toBeHidden();
   });
+});
+
+/** The palette's code (cmdk) is not in a page's first load: it comes down with the first Ctrl+K. */
+test("the palette's code is fetched on the first Ctrl+K, not with the page", async ({ page }) => {
+  const scripts: string[] = [];
+  page.on("response", (response) => {
+    if (response.request().resourceType() === "script") scripts.push(response.url());
+  });
+  await page.goto("/");
+  await expect(page.locator("h1").first()).toBeVisible();
+  await hydrated(page);
+
+  const usesCmdk = async (urls: string[]) => {
+    for (const url of urls) {
+      const body = await (await page.request.get(url)).text();
+      if (body.includes("cmdk-root")) return true;
+    }
+    return false;
+  };
+  expect(await usesCmdk(scripts)).toBe(false);
+
+  const before = scripts.length;
+  await page.keyboard.press("ControlOrMeta+k");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("combobox").first()).toBeFocused();
+  expect(await usesCmdk(scripts.slice(before))).toBe(true);
 });
