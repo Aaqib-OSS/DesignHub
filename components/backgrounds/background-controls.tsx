@@ -17,22 +17,23 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useHotkey } from "@/hooks/use-hotkeys";
 import { variantOf } from "@/lib/background/family";
 import { getGenerator } from "@/lib/background/registry";
+import type { MessageKey } from "@/lib/i18n/translate";
 import { useBackgroundStore } from "@/store/background-store";
 import type { HalftoneGradientChoice } from "@/types/background";
 
 const sizes = [
-  { id: "1600x900", label: "Desktop · 1600×900" },
-  { id: "1920x1080", label: "Full HD · 1920×1080" },
-  { id: "1200x630", label: "Open Graph · 1200×630" },
-  { id: "1080x1080", label: "Square · 1080×1080" },
-  { id: "1080x1920", label: "Story · 1080×1920" },
-];
+  { id: "1600x900", name: "background.size.desktop" },
+  { id: "1920x1080", name: "background.size.fullHd" },
+  { id: "1200x630", name: "background.size.openGraph" },
+  { id: "1080x1080", name: "background.size.square" },
+  { id: "1080x1920", name: "background.size.story" },
+] as const satisfies readonly { id: string; name: MessageKey }[];
 
-const halftoneGradients: { value: HalftoneGradientChoice; label: string }[] = [
-  { value: "linear", label: "Linear" },
-  { value: "radial", label: "Radial" },
-  { value: "seeded", label: "Seeded" },
-];
+const halftoneGradients = [
+  { value: "linear", name: "background.halftone.linear" },
+  { value: "radial", name: "background.halftone.radial" },
+  { value: "seeded", name: "background.halftone.seeded" },
+] as const satisfies readonly { value: HalftoneGradientChoice; name: MessageKey }[];
 
 export function BackgroundControls() {
   const { t } = useI18n();
@@ -45,22 +46,23 @@ export function BackgroundControls() {
   const randomize = useBackgroundStore((state) => state.randomize);
   const reset = useBackgroundStore((state) => state.reset);
   useHotkey("space", randomize);
+  const seedHint = t("background.seedHint", { key: "{key}" }).split("{key}");
 
   return (
     <>
-      <Panel title="Generator">
+      <Panel title={t("background.generator")}>
         <GeneratorPicker />
       </Panel>
       <Panel
         title={t("studio.pane.controls")}
         actions={
-          <Button variant="ghost" size="icon" aria-label="Reset background" onClick={reset}>
+          <Button variant="ghost" size="icon" aria-label={t("background.reset")} onClick={reset}>
             <RotateCcw />
           </Button>
         }
       >
         <div className="flex flex-col gap-2">
-          <Label htmlFor="bg-seed">Seed</Label>
+          <Label htmlFor="bg-seed">{t("background.seed")}</Label>
           <div className="flex flex-wrap gap-2">
             <Advanced>
               <Input
@@ -72,17 +74,19 @@ export function BackgroundControls() {
                 className="min-w-20 flex-1 font-mono tabular-nums"
               />
             </Advanced>
-            <Button variant="outline" onClick={randomize} className="shrink-0" title="Randomize · Space">
-              <Dices /> Randomize
+            <Button variant="outline" onClick={randomize} className="shrink-0" title={t("background.randomizeTitle")}>
+              <Dices /> {t("background.randomize")}
             </Button>
           </div>
         </div>
         <p className="-mt-2 text-[11px] text-subtle-foreground">
-          Press <Kbd>Space</Kbd> for a new seed.
+          {seedHint[0]}
+          <Kbd>{t("background.space")}</Kbd>
+          {seedHint[1]}
         </p>
         {variants ? (
           <div className="flex flex-col gap-2">
-            <Label>Look</Label>
+            <Label>{t("background.look")}</Label>
             <ToggleGroup
               type="single"
               value={variantOf(settings, variants).variant}
@@ -90,7 +94,7 @@ export function BackgroundControls() {
                 const next = variants.find((item) => item.variant === value);
                 if (next) setVariant(next);
               }}
-              aria-label={`${generator?.label} look`}
+              aria-label={t("background.lookLabel", { name: generator?.label ?? "" })}
               className="w-full"
             >
               {variants.map((item) => (
@@ -103,17 +107,17 @@ export function BackgroundControls() {
         ) : null}
         {settings.kind === "halftone" && (
           <div className="flex flex-col gap-2">
-            <Label>Gradient</Label>
+            <Label>{t("background.gradient")}</Label>
             <ToggleGroup
               type="single"
               value={settings.options?.halftoneGradient ?? "seeded"}
               onValueChange={(value) => value && updateOptions({ halftoneGradient: value as HalftoneGradientChoice })}
-              aria-label="Halftone gradient"
+              aria-label={t("background.halftoneGradient")}
               className="w-full"
             >
               {halftoneGradients.map((gradient) => (
                 <ToggleGroupItem key={gradient.value} value={gradient.value} className="flex-1">
-                  {gradient.label}
+                  {t(gradient.name)}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
@@ -121,7 +125,7 @@ export function BackgroundControls() {
         )}
         <ColorList />
         <SliderField
-          label="Density"
+          label={t("background.density")}
           value={settings.density}
           min={0}
           max={100}
@@ -138,7 +142,7 @@ export function BackgroundControls() {
         />
         <Advanced>
           <SliderField
-            label="Rotation"
+            label={t("background.rotation")}
             value={settings.rotation}
             min={0}
             max={360}
@@ -147,7 +151,7 @@ export function BackgroundControls() {
           />
         </Advanced>
         <div className="flex flex-col gap-2">
-          <Label>Canvas</Label>
+          <Label>{t("background.canvas")}</Label>
           <Select
             value={`${settings.width}x${settings.height}`}
             onValueChange={(value) => {
@@ -155,13 +159,13 @@ export function BackgroundControls() {
               if (width && height) update({ width, height });
             }}
           >
-            <SelectTrigger aria-label="Canvas size">
+            <SelectTrigger aria-label={t("background.canvasSize")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               {sizes.map((size) => (
                 <SelectItem key={size.id} value={size.id}>
-                  {size.label}
+                  {t(size.name)}
                 </SelectItem>
               ))}
             </SelectContent>

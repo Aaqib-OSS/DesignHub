@@ -95,4 +95,5 @@ export const enLogo = {
   "logo.print.holdsGap": "Every stroke and gap holds the {min} minimum: the thinnest gap is {mm}.",
   "logo.print.holdsBoth":
     "Every stroke and gap holds the {min} minimum: the thinnest stroke is {stroke} and the thinnest gap is {gap}.",
+  "logo.preview.withGuides": "{name} logo with guides",
 } as const;

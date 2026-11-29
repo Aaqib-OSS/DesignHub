@@ -49,25 +49,29 @@ export function ColorList() {
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <Label>{t("brand.colors.label")}</Label>
-        <Button variant="ghost" size="sm" className="h-7" onClick={applyPalette} title="Use your Color Studio palette">
+        <Button variant="ghost" size="sm" className="h-7" onClick={applyPalette} title={t("background.usePalette")}>
           <Palette /> {t("colors.tab.palette")}
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
         <Swatch
-          label="Background color"
+          label={t("background.colorBackground")}
           value={settings.background}
           onChange={(background) => update({ background })}
         />
         <span className="mx-1 h-6 w-px bg-border" aria-hidden />
         {settings.colors.map((color, index) => (
           <div key={index} className="group relative">
-            <Swatch label={`Color ${index + 1}`} value={color} onChange={(value) => setColor(index, value)} />
+            <Swatch
+              label={t("background.colorN", { number: index + 1 })}
+              value={color}
+              onChange={(value) => setColor(index, value)}
+            />
             {settings.colors.length > 1 ? (
               <button
                 type="button"
                 onClick={() => removeColor(index)}
-                aria-label={`Remove color ${index + 1}`}
+                aria-label={t("background.removeColor", { number: index + 1 })}
                 className="absolute -top-1.5 -right-1.5 hidden size-4 items-center justify-center rounded-full border bg-popover text-muted-foreground group-hover:flex group-focus-within:flex hover:text-foreground"
               >
                 <X className="size-2.5" />

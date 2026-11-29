@@ -99,4 +99,5 @@ export const esLogo = {
   "logo.print.holdsGap": "Todos los trazos y huecos cumplen el mínimo de {min}: el hueco más fino mide {mm}.",
   "logo.print.holdsBoth":
     "Todos los trazos y huecos cumplen el mínimo de {min}: el trazo más fino mide {stroke} y el hueco más fino {gap}.",
+  "logo.preview.withGuides": "Logotipo de {name} con guías",
 } satisfies Catalog;

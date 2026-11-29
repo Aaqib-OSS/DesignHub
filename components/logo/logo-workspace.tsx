@@ -54,7 +54,7 @@ export function LogoWorkspace() {
             <TabsTrigger value="variants">{t("logo.tab.variants")}</TabsTrigger>
           </TabsList>
           <TabsContent value="guides" className="flex min-h-0 flex-col">
-            <SvgPreviewCanvas svg={composed} label={`${brand.name} logo with guides`} />
+            <SvgPreviewCanvas svg={composed} label={t("logo.preview.withGuides", { name: brand.name })} />
           </TabsContent>
           <TabsContent value="variants">
             <LogoVariants />

@@ -101,4 +101,5 @@ export const frLogo = {
   "logo.print.holdsGap": "Tous les traits et vides respectent le minimum de {min} : le vide le plus fin mesure {mm}.",
   "logo.print.holdsBoth":
     "Tous les traits et vides respectent le minimum de {min} : le trait le plus fin mesure {stroke} et le vide le plus fin {gap}.",
+  "logo.preview.withGuides": "Logo {name} avec repères",
 } satisfies Catalog;

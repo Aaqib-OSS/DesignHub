@@ -67,7 +67,7 @@ export function SidebarNav({ onNavigate, compact = false, onToggleCollapsed }: S
           onClick={onToggleCollapsed}
           aria-pressed={compact}
           aria-label={t(compact ? "nav.expand" : "nav.collapse")}
-          title={`${t(compact ? "nav.expand" : "nav.collapse")} (Ctrl/⌘ B)`}
+          title={t("nav.collapseTitle", { name: t(compact ? "nav.expand" : "nav.collapse") })}
           className={cn(itemClass, "w-full", compact && "justify-center px-0")}
         >
           {compact ? (

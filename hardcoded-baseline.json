@@ -1,12 +1,5 @@
 {
   "accessibility": 22,
-  "backgrounds": 32,
-  "canvas": 9,
   "effects": 97,
-  "icons": 10,
-  "layout": 3,
-  "logo": 1,
-  "svg": 1,
-  "typography": 43,
-  "ui": 2
+  "typography": 43
 }

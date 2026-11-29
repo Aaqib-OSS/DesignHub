@@ -4,6 +4,7 @@ import { Download, ImageDown } from "lucide-react";
 import { useMemo } from "react";
 import { toast } from "@/lib/toast";
 
+import { useI18n } from "@/components/layout/locale-provider";
 import { ExportPanel } from "@/components/export/export-panel";
 import { Button } from "@/components/ui/button";
 import { downloadBlob, downloadText } from "@/lib/download";
@@ -15,6 +16,7 @@ import { useBackgroundStore } from "@/store/background-store";
 import type { ExportFormat } from "@/types/export";
 
 export function BackgroundOutput({ svg }: { svg: string }) {
+  const { t } = useI18n();
   const settings = useBackgroundStore((state) => state.settings);
   const name = `background-${settings.kind}-${settings.seed}`;
 
@@ -32,7 +34,7 @@ export function BackgroundOutput({ svg }: { svg: string }) {
       const height = settings.height * multiplier;
       downloadBlob(await svgToPngBlob(renderBackgroundSvg(settings), width, height), `${name}@${multiplier}x.png`);
     } catch {
-      toast.error("PNG export failed in this browser.");
+      toast.error(t("background.pngFailed"));
     }
   }
 
@@ -49,7 +51,7 @@ export function BackgroundOutput({ svg }: { svg: string }) {
           <ImageDown /> PNG @2x
         </Button>
       </div>
-      <ExportPanel formats={formats} label="Background export format" />
+      <ExportPanel formats={formats} label={t("background.exportFormat")} />
     </>
   );
 }

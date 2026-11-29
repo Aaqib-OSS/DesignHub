@@ -4,6 +4,7 @@ import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { X } from "lucide-react";
 
+import { useI18n } from "@/components/layout/locale-provider";
 import { cn } from "@/lib/utils";
 
 const Dialog = DialogPrimitive.Root;
@@ -16,6 +17,7 @@ function DialogContent({
   showClose = true,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & { showClose?: boolean }) {
+  const { t } = useI18n();
   return (
     <DialogPrimitive.Portal>
       {/* One step under the content (z-50): opened again during its exit, the overlay can end up after the content in the page and would cover it. */}
@@ -32,7 +34,7 @@ function DialogContent({
         {showClose ? (
           <DialogPrimitive.Close className="absolute top-4 right-4 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 [&_svg]:size-4">
             <X />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{t("common.close")}</span>
           </DialogPrimitive.Close>
         ) : null}
       </DialogPrimitive.Content>

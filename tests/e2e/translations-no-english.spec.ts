@@ -49,8 +49,9 @@ function englishLeftPatterns(language: (typeof LANGUAGES)[number]): Pattern[] {
     const source = english
       .split(/\{\w+\}/)
       .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-      // A placeholder stands for a number, a format or a code ("JSON", "PNG"), not for a font or icon name.
-      .join("[^\\p{Ll}]+");
+      // A placeholder stands for a number, a format or a code ("JSON", "PNG"), not for a font or icon name, and never
+      // for a word in a script with no capitals (Hindi text after "Color" is not the English "Color {number}").
+      .join("[^\\p{Ll}\\p{Lo}]+");
     return { keys, match: new RegExp(`^${source}$`, "u") };
   });
 }

@@ -85,6 +85,23 @@ const NAMES = new Set([
   "Spotify",
   "TikTok",
   "Snapchat",
+  // The names of the icon sets the Icon Studio browses (Material is above), spelled the same in every language.
+  "Lucide",
+  "Tabler",
+  "Phosphor",
+  "Solar",
+  "Heroicons",
+  "Remix",
+  "Iconoir",
+  "Simple Icons",
+  "Logos",
+  // The label of a keyboard key as it is printed on keyboards, not translated.
+  "esc",
+  // The name of the licence, in the sidebar footer.
+  "MIT",
+  // The CSS keyword and the SVG attribute, names in code that show as they are written.
+  "currentColor",
+  "viewBox",
 ]);
 
 const ATTRIBUTES = new Set(["aria-label", "title", "placeholder", "alt", "label", "description"]);

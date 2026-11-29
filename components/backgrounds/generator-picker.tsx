@@ -13,7 +13,11 @@ export function GeneratorPicker() {
   const setKind = useBackgroundStore((state) => state.setKind);
 
   if (backgroundGenerators.length === 0) {
-    return <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">No generators yet.</p>;
+    return (
+      <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+        {t("background.noGenerators")}
+      </p>
+    );
   }
 
   const groups: PickerGroup[] = backgroundCategories
@@ -47,9 +51,9 @@ export function GeneratorPicker() {
           backgroundGenerators.find((generator) => generator.kind === id),
         )
       }
-      label="Generator"
-      searchLabel="Find a generator"
-      noMatch="No generator matches that search."
+      label={t("background.generator")}
+      searchLabel={t("background.findGenerator")}
+      noMatch={t("background.noGeneratorMatch")}
     />
   );
 }

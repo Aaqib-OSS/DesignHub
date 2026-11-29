@@ -69,26 +69,38 @@ export const SvgPreviewCanvas = memo(function SvgPreviewCanvas({
   return (
     <figure className={cn("flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border bg-card", className)}>
       <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b px-2">
-        <div className="flex items-center gap-0.5" role="toolbar" aria-label="Zoom">
-          <Button variant="ghost" size="icon" className="size-7" aria-label="Zoom out" onClick={() => step(-1, scale)}>
+        <div className="flex items-center gap-0.5" role="toolbar" aria-label={t("canvas.zoom")}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-7"
+            aria-label={t("canvas.zoomOut")}
+            onClick={() => step(-1, scale)}
+          >
             <Minus />
           </Button>
           <button
             type="button"
             onClick={() => (zoom === 1 ? fit() : setZoom(1))}
             className="h-7 min-w-14 rounded-sm px-1.5 font-mono text-xs tabular-nums text-muted-foreground hover:text-foreground"
-            title="Toggle 100% / fit"
+            title={t("canvas.toggleFit")}
           >
             {Math.round(scale * 100)}%
           </button>
-          <Button variant="ghost" size="icon" className="size-7" aria-label="Zoom in" onClick={() => step(1, scale)}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-7"
+            aria-label={t("canvas.zoomIn")}
+            onClick={() => step(1, scale)}
+          >
             <Plus />
           </Button>
           <Button
             variant="ghost"
             size="icon"
             className="size-7"
-            aria-label="Fit to view"
+            aria-label={t("canvas.fit")}
             aria-pressed={zoom === null}
             onClick={fit}
           >
@@ -101,13 +113,13 @@ export const SvgPreviewCanvas = memo(function SvgPreviewCanvas({
           onValueChange={(value) => value && setBackdrop(value as Backdrop)}
           aria-label={t("studio.pane.previewBackdrop")}
         >
-          <ToggleGroupItem value="checker" aria-label="Transparent checkerboard">
+          <ToggleGroupItem value="checker" aria-label={t("canvas.backdrop.checker")}>
             <span className="bg-checker size-3 rounded-[3px] border" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="dark" aria-label="Dark backdrop">
+          <ToggleGroupItem value="dark" aria-label={t("canvas.backdrop.dark")}>
             <span className="size-3 rounded-[3px] border bg-[#0e0e10]" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="light" aria-label="Light backdrop">
+          <ToggleGroupItem value="light" aria-label={t("canvas.backdrop.light")}>
             <span className="size-3 rounded-[3px] border bg-white" />
           </ToggleGroupItem>
         </ToggleGroup>
@@ -118,7 +130,7 @@ export const SvgPreviewCanvas = memo(function SvgPreviewCanvas({
         // Panning and zooming here use sideways touch moves, so a studio on a phone does not read them as a swipe.
         data-no-swipe
         role={comparisonSvg ? "region" : "img"}
-        aria-label={`${label}. Use + and - to zoom, 0 to fit, 1 for 100%.`}
+        aria-label={t("canvas.label", { label })}
         onKeyDown={onKeyDown}
         className={cn(
           "relative flex-1 overflow-auto outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",

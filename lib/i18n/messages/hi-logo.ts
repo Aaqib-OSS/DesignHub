@@ -97,4 +97,5 @@ export const hiLogo = {
   "logo.print.holdsGap": "हर रेखा और खाली हिस्सा {min} का न्यूनतम पूरा करता है: सबसे पतला खाली हिस्सा {mm} है।",
   "logo.print.holdsBoth":
     "हर रेखा और खाली हिस्सा {min} का न्यूनतम पूरा करता है: सबसे पतली रेखा {stroke} और सबसे पतला खाली हिस्सा {gap} है।",
+  "logo.preview.withGuides": "गाइड के साथ {name} लोगो",
 } satisfies Catalog;
