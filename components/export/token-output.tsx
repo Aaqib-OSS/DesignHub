@@ -87,9 +87,9 @@ export function TokenOutput({
         const pdf = await buildStyleGuidePdf(tokens, image);
         downloadBlob(new Blob([pdf.slice().buffer], { type: "application/pdf" }), `${name}-style-guide.pdf`);
       }
-      toast.success("Download ready");
+      toast.success(t("command.downloadReady"));
     } catch {
-      toast.error("Export failed", { description: "Try again, or copy the code directly." });
+      toast.error(t("export.failed.title"), { description: t("export.output.failed.description") });
     } finally {
       setBusy(null);
     }
@@ -108,20 +108,20 @@ export function TokenOutput({
             <FileJson /> {t("export.downloadJson")}
           </Button>
           <Button variant="outline" onClick={() => run("zip")} disabled={busy !== null}>
-            {spinner("zip") ?? <FileArchive />} All formats (.zip)
+            {spinner("zip") ?? <FileArchive />} {t("export.output.zip")}
           </Button>
           <Button variant="outline" onClick={() => run("png")} disabled={busy !== null}>
-            {spinner("png") ?? <ImageDown />} Preview PNG
+            {spinner("png") ?? <ImageDown />} {t("export.output.png")}
           </Button>
           <Button variant="outline" onClick={() => run("pdf")} disabled={busy !== null}>
-            {spinner("pdf") ?? <FileText />} Style guide PDF
+            {spinner("pdf") ?? <FileText />} {t("export.output.pdf")}
           </Button>
         </div>
       </div>
       <ExportPanel
         formats={formats}
         renderCode={renderCode}
-        label="Token format"
+        label={t("export.output.formatLabel")}
         activeId={formats.some((format) => format.id === openFormat) ? openFormat : (formats[0]?.id ?? null)}
         onActiveChange={setOpenFormat}
         linkPath={(id) => `/export?format=${encodeURIComponent(id)}`}

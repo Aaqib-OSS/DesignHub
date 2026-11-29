@@ -45,21 +45,31 @@ export function AssetExports() {
     <section aria-labelledby="assets-title" className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <h2 id="assets-title" className="text-lg font-medium">
-          Assets
+          {t("export.assets.title")}
         </h2>
-        <p className="text-sm text-muted-foreground">Ready-made files from the other studios, always in sync.</p>
+        <p className="text-sm text-muted-foreground">{t("export.assets.subtitle")}</p>
       </div>
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <AssetCard
           title={t("colors.contrast.background")}
-          description={`${background.kind} · seed ${background.seed} · ${background.width}×${background.height}`}
+          description={t("export.assets.background.meta", {
+            kind: background.kind,
+            seed: background.seed,
+            width: background.width,
+            height: background.height,
+          })}
           preview={
             // eslint-disable-next-line @next/next/no-img-element -- generated SVG data URL
             <img src={svgToDataUrl(backgroundSvg)} alt="" className="size-full object-cover" />
           }
           actions={
             <>
-              <CopyButton value={backgroundStyles} variant="outline" size="sm" toastMessage="Background CSS copied">
+              <CopyButton
+                value={backgroundStyles}
+                variant="outline"
+                size="sm"
+                toastMessage={t("export.toast.backgroundCss")}
+              >
                 CSS
               </CopyButton>
               <Button
@@ -70,24 +80,24 @@ export function AssetExports() {
                 <Download /> SVG
               </Button>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/backgrounds">Edit</Link>
+                <Link href="/backgrounds">{t("export.edit")}</Link>
               </Button>
             </>
           }
         />
         <AssetCard
-          title="Effects"
-          description="Glass, neumorphism, shadow, inner shadow, glow, border and grain as .fx-* classes."
+          title={t("export.assets.effects.title")}
+          description={t("export.assets.effects.description")}
           actions={
             <>
-              <CopyButton value={effectsCss} variant="outline" size="sm" toastMessage="Effects CSS copied">
+              <CopyButton value={effectsCss} variant="outline" size="sm" toastMessage={t("export.toast.effectsCss")}>
                 CSS
               </CopyButton>
               <Button variant="outline" size="sm" onClick={() => downloadText(effectsCss, "effects.css")}>
                 <Download /> effects.css
               </Button>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/effects">Edit</Link>
+                <Link href="/effects">{t("export.edit")}</Link>
               </Button>
             </>
           }
@@ -102,7 +112,7 @@ export function AssetExports() {
             }
             actions={
               <>
-                <CopyButton value={optimized.svg} variant="outline" size="sm" toastMessage="SVG copied">
+                <CopyButton value={optimized.svg} variant="outline" size="sm" toastMessage={t("export.toast.svg")}>
                   SVG
                 </CopyButton>
                 <Button
@@ -113,15 +123,15 @@ export function AssetExports() {
                   <Download /> .svg
                 </Button>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/svg">Edit</Link>
+                  <Link href="/svg">{t("export.edit")}</Link>
                 </Button>
               </>
             }
           />
         ) : null}
         <AssetCard
-          title="Accessibility report"
-          description={`Contrast ${passing}/${contrastChecks.length} passing, plus vision, readability and touch targets.`}
+          title={t("export.assets.a11y.title")}
+          description={t("export.assets.a11y.description", { passing, total: contrastChecks.length })}
           actions={
             <>
               <Button
@@ -132,7 +142,7 @@ export function AssetExports() {
                 <Download /> report.json
               </Button>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/accessibility">Edit</Link>
+                <Link href="/accessibility">{t("export.edit")}</Link>
               </Button>
             </>
           }

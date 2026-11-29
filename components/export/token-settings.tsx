@@ -19,18 +19,17 @@ import { useTokensStore } from "@/store/tokens-store";
 import type { ColorFormat } from "@/types/color";
 import type { TokenSections } from "@/types/tokens";
 
-const sectionLabels: Record<keyof TokenSections, string> = {
-  colors: "Colors",
-  shades: "Shades 50–950",
-  gradient: "Gradient",
-  typography: "Typography",
-  spacing: "Spacing",
-  radius: "Radius",
-  effects: "Effects (shadows, blur)",
-};
-
 export function TokenSettingsPanel() {
   const { t } = useI18n();
+  const sectionLabels: Record<keyof TokenSections, string> = {
+    colors: t("export.settings.section.colors"),
+    shades: t("export.settings.section.shades"),
+    gradient: t("export.settings.section.gradient"),
+    typography: t("export.settings.section.typography"),
+    spacing: t("export.settings.section.spacing"),
+    radius: t("export.settings.section.radius"),
+    effects: t("export.settings.section.effects"),
+  };
   const settings = useTokensStore((state) => state.settings);
   const update = useTokensStore((state) => state.update);
   const toggleSection = useTokensStore((state) => state.toggleSection);
@@ -40,9 +39,9 @@ export function TokenSettingsPanel() {
 
   return (
     <Panel
-      title="Settings"
+      title={t("export.settings.title")}
       actions={
-        <Button variant="ghost" size="icon" aria-label="Reset export settings" onClick={reset}>
+        <Button variant="ghost" size="icon" aria-label={t("export.settings.reset")} onClick={reset}>
           <RotateCcw />
         </Button>
       }
@@ -52,22 +51,22 @@ export function TokenSettingsPanel() {
         <Input id="token-name" value={brandName} onChange={(event) => updateProfile({ name: event.target.value })} />
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor="token-prefix">Variable prefix</Label>
+        <Label htmlFor="token-prefix">{t("export.settings.prefix")}</Label>
         <Input
           id="token-prefix"
           value={settings.prefix}
-          placeholder="e.g. dh → --dh-color-primary"
+          placeholder={t("export.settings.prefixPlaceholder")}
           onChange={(event) => update({ prefix: event.target.value })}
           className="font-mono"
         />
       </div>
       <div className="flex flex-col gap-2">
-        <Label>Color notation</Label>
+        <Label>{t("export.settings.notation")}</Label>
         <ToggleGroup
           type="single"
           value={settings.colorFormat}
           onValueChange={(value) => value && update({ colorFormat: value as ColorFormat })}
-          aria-label="Color notation"
+          aria-label={t("export.settings.notation")}
           className="w-full"
         >
           {(["hex", "rgb", "hsl", "oklch"] as const).map((format) => (
@@ -79,7 +78,7 @@ export function TokenSettingsPanel() {
       </div>
       <Advanced>
         <SliderField
-          label="Spacing base"
+          label={t("export.settings.spacingBase")}
           value={settings.spacingBase}
           min={2}
           max={12}
@@ -87,15 +86,15 @@ export function TokenSettingsPanel() {
           format={(value) => `${value}px`}
         />
         <SliderField
-          label="Radius base"
+          label={t("export.settings.radiusBase")}
           value={settings.radiusBase}
           min={0}
           max={24}
           onChange={(radiusBase) => update({ radiusBase })}
           format={(value) => `${value}px`}
         />
-        <Section id="export-settings-include" title="Include">
-          <fieldset aria-label="Include" className="flex flex-col gap-2">
+        <Section id="export-settings-include" title={t("export.settings.include")}>
+          <fieldset aria-label={t("export.settings.include")} className="flex flex-col gap-2">
             {(Object.keys(sectionLabels) as (keyof TokenSections)[]).map((section) => (
               <div key={section} className="flex items-center justify-between">
                 <Label htmlFor={`section-${section}`}>{sectionLabels[section]}</Label>

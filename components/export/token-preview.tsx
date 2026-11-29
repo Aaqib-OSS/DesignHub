@@ -2,6 +2,7 @@
 
 import { forwardRef, type CSSProperties } from "react";
 
+import { useI18n } from "@/components/layout/locale-provider";
 import { useGoogleFonts } from "@/hooks/use-google-font";
 import { readableTextColor, toHex } from "@/lib/color/color";
 import { gradientCss } from "@/lib/color/gradient";
@@ -12,6 +13,7 @@ type TokenPreviewProps = { tokens: DesignTokens };
 
 /** A tiny UI kit rendered purely from the tokens, so exports can be judged before they ship. */
 export const TokenPreview = forwardRef<HTMLDivElement, TokenPreviewProps>(function TokenPreview({ tokens }, ref) {
+  const { t: translate } = useI18n();
   useGoogleFonts([tokens.typography?.heading, tokens.typography?.body]);
 
   const role = (name: string) => tokens.semantic.find((item) => item.name === name)?.value;
@@ -54,17 +56,16 @@ export const TokenPreview = forwardRef<HTMLDivElement, TokenPreviewProps>(functi
         className="h-28"
         style={{ background: tokens.gradient ? gradientCss(tokens.gradient) : brand }}
         role="img"
-        aria-label="Gradient token"
+        aria-label={translate("export.preview.gradient")}
       />
       <div className="flex flex-col" style={{ padding: space("8", 32), gap: space("4", 16) }}>
         <p className="flex items-center gap-2" style={{ ...bodyStyle, fontSize: size("sm", "14px"), fontWeight: 600 }}>
           <span aria-hidden style={{ width: 8, height: 8, borderRadius: 999, background: brand }} />
           {tokens.meta.name}
         </p>
-        <h3 style={{ ...headingStyle, fontSize: size("3xl", "40px") }}>Tokens, rendered.</h3>
+        <h3 style={{ ...headingStyle, fontSize: size("3xl", "40px") }}>{translate("export.preview.heading")}</h3>
         <p style={{ fontSize: size("base", "16px"), opacity: 0.75, maxWidth: "60ch" }}>
-          Every value on this card comes from the tokens below: colors, fonts, the fluid scale, spacing and radii.
-          Change anything in the studios and this updates instantly.
+          {translate("export.preview.body")}
         </p>
         <div className="flex flex-wrap items-center" style={{ gap: space("2", 8) }}>
           <span
@@ -77,7 +78,7 @@ export const TokenPreview = forwardRef<HTMLDivElement, TokenPreviewProps>(functi
               fontWeight: 600,
             }}
           >
-            Primary action
+            {translate("export.preview.primary")}
           </span>
           <span
             style={{
@@ -87,7 +88,7 @@ export const TokenPreview = forwardRef<HTMLDivElement, TokenPreviewProps>(functi
               fontSize: size("sm", "14px"),
             }}
           >
-            Secondary
+            {translate("export.preview.secondary")}
           </span>
           {accent ? (
             <span
@@ -100,7 +101,7 @@ export const TokenPreview = forwardRef<HTMLDivElement, TokenPreviewProps>(functi
                 fontWeight: 600,
               }}
             >
-              New
+              {translate("export.preview.new")}
             </span>
           ) : null}
         </div>

@@ -23,7 +23,7 @@ export function BrandTokensPanel() {
   const mission = useBrandStore((state) => state.profile.mission);
   const formats = useMemo<ExportPanelFormat[]>(
     () => [
-      { id: "brand", label: "Brand JSON", filename: "brand.json", language: "json" },
+      { id: "brand", label: t("export.brand.json.title"), filename: "brand.json", language: "json" },
       ...translateFormatLabels(t, tokenFormatList(tokens)),
     ],
     [tokens, t],

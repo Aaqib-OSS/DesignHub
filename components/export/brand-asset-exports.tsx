@@ -62,9 +62,9 @@ export function BrandAssetExports() {
         const zip = await buildSocialPack(socialCtx, progress, packSelection);
         downloadBlob(pdfBlob(zip, "application/zip"), `${base}-social.zip`);
       }
-      toast.success("Download ready");
+      toast.success(t("command.downloadReady"));
     } catch {
-      toast.error("Export failed in this browser.");
+      toast.error(t("export.failed.browser"));
     } finally {
       setJob(null);
     }
@@ -73,7 +73,7 @@ export function BrandAssetExports() {
   const busy = (id: Job) =>
     job?.id === id ? (
       <>
-        <Loader2 className="animate-spin" /> {job.progress ? `${job.progress}%` : "Working"}
+        <Loader2 className="animate-spin" /> {job.progress ? `${job.progress}%` : t("export.working")}
       </>
     ) : null;
 
@@ -81,16 +81,14 @@ export function BrandAssetExports() {
     <section aria-labelledby="brand-assets-title" className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <h2 id="brand-assets-title" className="text-lg font-medium">
-          Brand assets
+          {t("export.brand.title")}
         </h2>
-        <p className="text-sm text-muted-foreground">
-          Everything generated from {brand.name}: data, documentation and ready-to-post files.
-        </p>
+        <p className="text-sm text-muted-foreground">{t("export.brand.subtitle", { name: brand.name })}</p>
       </div>
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <AssetCard
-          title="Brand JSON"
-          description="Name, logo, colors with roles, type, radius, spacing, shadow, voice and mission in one file."
+          title={t("export.brand.json.title")}
+          description={t("export.brand.json.description")}
           preview={
             <div className="flex size-full items-center justify-center gap-3 bg-surface-raised">
               {/* eslint-disable-next-line @next/next/no-img-element -- sanitized SVG data URL */}
@@ -104,7 +102,7 @@ export function BrandAssetExports() {
           }
           actions={
             <>
-              <CopyButton value={json} variant="outline" size="sm" toastMessage="Brand JSON copied">
+              <CopyButton value={json} variant="outline" size="sm" toastMessage={t("export.toast.brandJson")}>
                 {t("copy.label")}
               </CopyButton>
               <Button variant="outline" size="sm" onClick={() => downloadText(json, `${base}.brand.json`)}>
@@ -114,8 +112,8 @@ export function BrandAssetExports() {
           }
         />
         <AssetCard
-          title="Brand guidelines"
-          description="The full brand book as a PDF, from cover to token appendix."
+          title={t("export.brand.guidelines.title")}
+          description={t("export.brand.guidelines.description")}
           actions={
             <>
               <Button variant="outline" size="sm" onClick={() => run("book")} disabled={job !== null}>
@@ -126,14 +124,14 @@ export function BrandAssetExports() {
                 )}
               </Button>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/guidelines">Edit</Link>
+                <Link href="/guidelines">{t("export.edit")}</Link>
               </Button>
             </>
           }
         />
         <AssetCard
-          title="Logo pack"
-          description="Seven variants as SVG, PNG and PDF, with usage notes."
+          title={t("export.brand.logo.title")}
+          description={t("export.brand.logo.description")}
           actions={
             <>
               <Button variant="outline" size="sm" onClick={() => run("logo")} disabled={job !== null}>
@@ -144,14 +142,14 @@ export function BrandAssetExports() {
                 )}
               </Button>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/logo">Edit</Link>
+                <Link href="/logo">{t("export.edit")}</Link>
               </Button>
             </>
           }
         />
         <AssetCard
-          title="Social assets"
-          description="Banners, covers, posts, OG images and thumbnails at platform sizes."
+          title={t("export.brand.social.title")}
+          description={t("export.brand.social.description")}
           actions={
             <>
               <Button
@@ -167,7 +165,7 @@ export function BrandAssetExports() {
                 )}
               </Button>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/social">Edit</Link>
+                <Link href="/social">{t("export.edit")}</Link>
               </Button>
             </>
           }
