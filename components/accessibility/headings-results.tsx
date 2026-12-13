@@ -6,10 +6,16 @@ import { useI18n } from "@/components/layout/locale-provider";
 import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/ui/panel";
 import type { HeadingsSection } from "@/lib/a11y/headings";
+import { pageTitleKeyForEnglish } from "@/lib/guidelines/titles";
 
 /** The heading structure of every exported brand book page, checked on the generated HTML. */
 export function HeadingsResults({ section }: { section: HeadingsSection }) {
   const { t, plural } = useI18n();
+  // The report data holds the English title (the exported book is in English); the panel shows it in the language.
+  const pageName = (title: string) => {
+    const key = pageTitleKeyForEnglish(title);
+    return key ? t(key) : title;
+  };
   return (
     <Panel title={t("a11y.headings.title")} description={t("a11y.headings.description")}>
       {section.checks.length ? (
@@ -20,7 +26,7 @@ export function HeadingsResults({ section }: { section: HeadingsSection }) {
               className="flex items-start justify-between gap-3 rounded-md border border-destructive/40 p-3"
             >
               <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="text-sm font-medium">{check.page}</span>
+                <span className="text-sm font-medium">{pageName(check.page)}</span>
                 <span className="text-xs text-muted-foreground">{check.problem}</span>
               </div>
               <Badge variant="destructive">

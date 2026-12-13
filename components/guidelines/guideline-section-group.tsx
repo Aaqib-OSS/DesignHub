@@ -11,6 +11,7 @@ import {
   switchableIds,
   type SectionGroup,
 } from "@/lib/guidelines/sections";
+import { pageTitleKey, sectionTitleKeys } from "@/lib/guidelines/titles";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -40,6 +41,7 @@ export function GuidelineSectionGroup({
 }: Props) {
   const { t } = useI18n();
   const { section, pages } = group;
+  const sectionName = t(sectionTitleKeys[section]);
   const listId = `guideline-section-${section.toLowerCase()}`;
   const sectionOn = isSectionOn(pages, excluded);
   const on = includedCount(pages, excluded);
@@ -62,7 +64,7 @@ export function GuidelineSectionGroup({
             )}
             aria-hidden
           />
-          <span className="truncate">{section}</span>
+          <span className="truncate">{sectionName}</span>
           <span className="ml-auto shrink-0 font-mono text-[11px] font-normal text-muted-foreground">
             <span aria-hidden>
               {on}/{pages.length}
@@ -73,13 +75,19 @@ export function GuidelineSectionGroup({
         <Switch
           checked={sectionOn}
           onCheckedChange={(checked) => onToggleSection(switchableIds(pages), checked)}
-          aria-label={t("guidelines.section.includeSection", { section })}
+          aria-label={t("guidelines.section.includeSection", { section: sectionName })}
         />
       </div>
       {open ? (
-        <ol id={listId} aria-label={t("guidelines.section.pages", { section })} className="flex flex-col gap-1">
+        <ol
+          id={listId}
+          aria-label={t("guidelines.section.pages", { section: sectionName })}
+          className="flex flex-col gap-1"
+        >
           {pages.map((page) => {
             const number = numbers.get(page.id);
+            const key = pageTitleKey(page.id);
+            const title = key ? t(key) : page.title;
             return (
               <li key={page.id} className="flex items-center gap-2">
                 <button
@@ -96,12 +104,12 @@ export function GuidelineSectionGroup({
                   <span className="w-5 shrink-0 font-mono text-[11px] text-subtle-foreground">
                     {number === undefined ? "--" : String(number).padStart(2, "0")}
                   </span>
-                  <span className="truncate">{page.title}</span>
+                  <span className="truncate">{title}</span>
                 </button>
                 <Switch
                   checked={number !== undefined}
                   onCheckedChange={() => onTogglePage(page.id)}
-                  aria-label={t("guidelines.section.include", { title: page.title })}
+                  aria-label={t("guidelines.section.include", { title })}
                   disabled={page.id === LOCKED_PAGE_ID}
                 />
               </li>

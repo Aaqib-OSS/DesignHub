@@ -16,6 +16,7 @@ import { Panel } from "@/components/ui/panel";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useGuidelineContext } from "@/hooks/use-guideline-context";
 import { getGuidelinePage, guidelinePages } from "@/lib/guidelines/registry";
+import { pageTitleKey } from "@/lib/guidelines/titles";
 import { coverStyles, type CoverStyle } from "@/lib/guidelines/types";
 import type { MessageKey } from "@/lib/i18n/translate";
 import { useGuidelinesStore } from "@/store/guidelines-store";
@@ -37,6 +38,7 @@ export function GuidelinesWorkspace() {
   const coverStyle = useGuidelinesStore((state) => state.coverStyle);
   const setCoverStyle = useGuidelinesStore((state) => state.setCoverStyle);
   const page = getGuidelinePage(selected) ?? guidelinePages[0];
+  const titleKey = page ? pageTitleKey(page.id) : undefined;
   const number = ctx.contents.find((entry) => entry.id === page?.id)?.number ?? 0;
   const svg = useMemo(() => (page ? page.render(ctx, number) : ""), [page, ctx, number]);
 
@@ -87,7 +89,7 @@ export function GuidelinesWorkspace() {
         svg && page ? (
           <SvgPreviewCanvas
             svg={svg}
-            label={t("guidelines.preview.label", { title: page.title })}
+            label={t("guidelines.preview.label", { title: titleKey ? t(titleKey) : page.title })}
             defaultBackdrop="checker"
           />
         ) : (
