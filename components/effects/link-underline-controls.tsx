@@ -20,9 +20,9 @@ export function LinkUnderlineControls() {
 
   return (
     <>
-      <ColorField label="Underline color" value={s.color} onChange={(color) => set({ color })} />
+      <ColorField label={t("effects.field.underlineColor")} value={s.color} onChange={(color) => set({ color })} />
       <SliderField
-        label="Thickness"
+        label={t("effects.field.thickness")}
         value={s.thickness}
         min={1}
         max={8}
@@ -31,7 +31,7 @@ export function LinkUnderlineControls() {
         format={pxFormat}
       />
       <SliderField
-        label="Offset"
+        label={t("effects.focusRing.offset")}
         value={s.offset}
         min={0}
         max={16}
@@ -39,7 +39,7 @@ export function LinkUnderlineControls() {
         onChange={(offset) => set({ offset })}
         format={pxFormat}
       />
-      <ColorField label="Page background" value={s.page} onChange={(page) => set({ page })} />
+      <ColorField label={t("effects.focusRing.background")} value={s.page} onChange={(page) => set({ page })} />
       <div className="flex flex-col gap-2 rounded-lg border p-3" role="status" aria-live="polite">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm font-medium">{t("effects.linkUnderline.contrast")}</span>

@@ -13,7 +13,7 @@ export function GlowControls() {
 
   return (
     <>
-      <ColorField label="Glow color" value={s.color} onChange={(color) => set({ color })} />
+      <ColorField label={t("effects.field.glowColor")} value={s.color} onChange={(color) => set({ color })} />
       <SliderField
         label={t("effects.field.radius")}
         value={s.radius}
@@ -23,7 +23,7 @@ export function GlowControls() {
         format={(v) => `${v}px`}
       />
       <SliderField
-        label="Intensity"
+        label={t("effects.field.intensity")}
         value={s.intensity}
         min={0.05}
         max={1}
@@ -32,14 +32,14 @@ export function GlowControls() {
         format={(v) => `${Math.round(v * 100)}%`}
       />
       <SliderField
-        label="Corner radius"
+        label={t("effects.field.cornerRadius")}
         value={s.radiusCorner}
         min={0}
         max={48}
         onChange={(radiusCorner) => set({ radiusCorner })}
         format={(v) => `${v}px`}
       />
-      <SwitchField label="Glowing text" checked={s.text} onChange={(text) => set({ text })} />
+      <SwitchField label={t("effects.field.glowingText")} checked={s.text} onChange={(text) => set({ text })} />
     </>
   );
 }

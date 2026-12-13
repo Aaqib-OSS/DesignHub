@@ -36,7 +36,7 @@ export function ScrimControls() {
         </ToggleGroup>
       </div>
       <SliderField
-        label="Strength"
+        label={t("effects.field.strength")}
         value={s.strength}
         min={0}
         max={1}
@@ -45,7 +45,7 @@ export function ScrimControls() {
         format={(v) => `${Math.round(v * 100)}%`}
       />
       <SliderField
-        label="Height"
+        label={t("effects.field.height")}
         value={s.height}
         min={20}
         max={100}
@@ -53,8 +53,8 @@ export function ScrimControls() {
         onChange={(height) => set({ height })}
         format={(v) => `${v}%`}
       />
-      <ColorField label="Scrim color" value={s.color} onChange={(color) => set({ color })} />
-      <ColorField label="Text color" value={s.text} onChange={(text) => set({ text })} />
+      <ColorField label={t("effects.field.scrimColor")} value={s.color} onChange={(color) => set({ color })} />
+      <ColorField label={t("effects.field.textColor")} value={s.text} onChange={(text) => set({ text })} />
       <div className="flex flex-col gap-2 rounded-lg border p-3" role="status" aria-live="polite">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm font-medium">{t("effects.contrast.text")}</span>

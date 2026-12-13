@@ -13,9 +13,9 @@ export function ScrollShadowControls() {
 
   return (
     <>
-      <ColorField label="Shadow color" value={s.color} onChange={(color) => set({ color })} />
+      <ColorField label={t("effects.field.shadowColor")} value={s.color} onChange={(color) => set({ color })} />
       <SliderField
-        label="Strength"
+        label={t("effects.field.strength")}
         value={s.opacity}
         min={0.05}
         max={0.8}
@@ -24,7 +24,7 @@ export function ScrollShadowControls() {
         format={(value) => `${Math.round(value * 100)}%`}
       />
       <SliderField
-        label="Shadow height"
+        label={t("effects.field.shadowHeight")}
         value={s.size}
         min={4}
         max={32}
@@ -32,7 +32,7 @@ export function ScrollShadowControls() {
         onChange={(size) => set({ size })}
         format={(value) => `${value}px`}
       />
-      <ColorField label="Box background" value={s.surface} onChange={(surface) => set({ surface })} />
+      <ColorField label={t("effects.field.boxBackground")} value={s.surface} onChange={(surface) => set({ surface })} />
       <p className="text-xs text-muted-foreground">{t("effects.scrollShadow.note")}</p>
     </>
   );

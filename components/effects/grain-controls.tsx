@@ -18,7 +18,7 @@ export function GrainControls() {
   return (
     <>
       <SliderField
-        label="Scale"
+        label={t("effects.field.scale")}
         value={s.scale}
         min={40}
         max={400}
@@ -27,7 +27,7 @@ export function GrainControls() {
         format={(v) => `${v}px tile`}
       />
       <SliderField
-        label="Frequency"
+        label={t("effects.field.frequency")}
         value={s.frequency}
         min={0.2}
         max={2}
@@ -36,7 +36,7 @@ export function GrainControls() {
         format={(v) => v.toFixed(2)}
       />
       <SliderField
-        label="Opacity"
+        label={t("effects.field.opacity")}
         value={s.opacity}
         min={0.02}
         max={1}

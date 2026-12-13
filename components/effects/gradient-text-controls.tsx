@@ -11,11 +11,12 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useEffectContext } from "@/hooks/use-effect-context";
 import { textGradient } from "@/lib/effects/gradient-text";
 import { useEffectSettings, useEffectsStore } from "@/store/effects-store";
+import type { PlainMessageKey } from "@/lib/i18n/translate";
 import type { GradientTextSource } from "@/types/effects";
 
-const sources: { value: GradientTextSource; label: string }[] = [
-  { value: "studio", label: "Color Studio" },
-  { value: "custom", label: "Custom" },
+const sources: { value: GradientTextSource; label: PlainMessageKey }[] = [
+  { value: "studio", label: "studio.colors.title" },
+  { value: "custom", label: "effects.field.custom" },
 ];
 
 export function GradientTextControls() {
@@ -38,7 +39,7 @@ export function GradientTextControls() {
         >
           {sources.map((source) => (
             <ToggleGroupItem key={source.value} value={source.value} className="flex-1">
-              {source.label}
+              {t(source.label)}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
@@ -57,7 +58,7 @@ export function GradientTextControls() {
         <>
           <GradientColorsField colors={s.colors} onChange={(colors) => set({ colors })} />
           <SliderField
-            label="Angle"
+            label={t("effects.field.angle")}
             value={s.angle}
             min={0}
             max={360}
@@ -67,7 +68,7 @@ export function GradientTextControls() {
         </>
       )}
       <ColorField
-        label={s.fallback ? "Fallback color" : "Fallback color (auto)"}
+        label={s.fallback ? t("effects.field.fallbackColor") : t("effects.field.fallbackAuto")}
         value={s.fallback ?? gradient.first}
         onChange={(fallback) => set({ fallback })}
       />
@@ -76,10 +77,14 @@ export function GradientTextControls() {
           {t("effects.gradientText.useFirst")}
         </Button>
       ) : null}
-      <SwitchField label="Animated shift" checked={s.animated} onChange={(animated) => set({ animated })} />
+      <SwitchField
+        label={t("effects.field.animatedShift")}
+        checked={s.animated}
+        onChange={(animated) => set({ animated })}
+      />
       {s.animated ? (
         <SliderField
-          label="Speed"
+          label={t("effects.field.speed")}
           value={s.speed}
           min={2}
           max={20}

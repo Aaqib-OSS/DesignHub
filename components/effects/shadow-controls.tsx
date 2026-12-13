@@ -85,7 +85,7 @@ export function ShadowControls() {
                 variant="ghost"
                 size="icon"
                 className="size-8"
-                aria-label={`Remove layer ${index + 1}`}
+                aria-label={t("effects.field.removeLayer", { number: index + 1 })}
                 disabled={s.layers.length <= 1}
                 onClick={() => setLayers(s.layers.filter((item) => item.id !== layer.id))}
               >

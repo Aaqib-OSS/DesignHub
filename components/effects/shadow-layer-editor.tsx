@@ -1,6 +1,7 @@
 "use client";
 
 import { ColorField, SwitchField } from "@/components/effects/fields";
+import { useI18n } from "@/components/layout/locale-provider";
 import { SliderField } from "@/components/ui/field";
 import type { ShadowLayer } from "@/types/effects";
 
@@ -10,6 +11,7 @@ type ShadowLayerEditorProps = {
 };
 
 export function ShadowLayerEditor({ layer, onChange }: ShadowLayerEditorProps) {
+  const { t } = useI18n();
   const pxFormat = (value: number) => `${value}px`;
   return (
     <div className="flex flex-col gap-4 rounded-md border bg-surface p-3">
@@ -17,7 +19,7 @@ export function ShadowLayerEditor({ layer, onChange }: ShadowLayerEditorProps) {
         <SliderField label="X" value={layer.x} min={-60} max={60} onChange={(x) => onChange({ x })} format={pxFormat} />
         <SliderField label="Y" value={layer.y} min={-60} max={60} onChange={(y) => onChange({ y })} format={pxFormat} />
         <SliderField
-          label="Blur"
+          label={t("effects.field.blur")}
           value={layer.blur}
           min={0}
           max={120}
@@ -25,7 +27,7 @@ export function ShadowLayerEditor({ layer, onChange }: ShadowLayerEditorProps) {
           format={pxFormat}
         />
         <SliderField
-          label="Spread"
+          label={t("effects.field.spread")}
           value={layer.spread}
           min={-40}
           max={40}
@@ -33,9 +35,9 @@ export function ShadowLayerEditor({ layer, onChange }: ShadowLayerEditorProps) {
           format={pxFormat}
         />
       </div>
-      <ColorField label="Color" value={layer.color} onChange={(color) => onChange({ color })} />
+      <ColorField label={t("effects.field.color")} value={layer.color} onChange={(color) => onChange({ color })} />
       <SliderField
-        label="Opacity"
+        label={t("effects.field.opacity")}
         value={layer.opacity}
         min={0}
         max={1}
@@ -43,7 +45,7 @@ export function ShadowLayerEditor({ layer, onChange }: ShadowLayerEditorProps) {
         onChange={(opacity) => onChange({ opacity })}
         format={(value) => `${Math.round(value * 100)}%`}
       />
-      <SwitchField label="Inset" checked={layer.inset} onChange={(inset) => onChange({ inset })} />
+      <SwitchField label={t("effects.field.inset")} checked={layer.inset} onChange={(inset) => onChange({ inset })} />
     </div>
   );
 }

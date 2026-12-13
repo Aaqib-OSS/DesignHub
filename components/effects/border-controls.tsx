@@ -14,9 +14,9 @@ export function BorderControls() {
   return (
     <>
       <GradientColorsField colors={s.colors} onChange={(colors) => set({ colors })} />
-      <ColorField label="Fill" value={s.fill} onChange={(fill) => set({ fill })} />
+      <ColorField label={t("effects.field.fill")} value={s.fill} onChange={(fill) => set({ fill })} />
       <SliderField
-        label="Thickness"
+        label={t("effects.field.thickness")}
         value={s.thickness}
         min={1}
         max={12}
@@ -33,7 +33,7 @@ export function BorderControls() {
       />
       {s.animated ? null : (
         <SliderField
-          label="Angle"
+          label={t("effects.field.angle")}
           value={s.angle}
           min={0}
           max={360}
@@ -41,10 +41,14 @@ export function BorderControls() {
           format={(v) => `${v}°`}
         />
       )}
-      <SwitchField label="Animated" checked={s.animated} onChange={(animated) => set({ animated })} />
+      <SwitchField
+        label={t("effects.field.animated")}
+        checked={s.animated}
+        onChange={(animated) => set({ animated })}
+      />
       {s.animated ? (
         <SliderField
-          label="Speed"
+          label={t("effects.field.speed")}
           value={s.speed}
           min={1}
           max={12}

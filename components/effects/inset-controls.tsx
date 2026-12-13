@@ -31,7 +31,7 @@ export function InsetControls() {
         <SliderField label="X" value={s.x} min={-40} max={40} onChange={(x) => set({ x })} format={pxFormat} />
         <SliderField label="Y" value={s.y} min={-40} max={40} onChange={(y) => set({ y })} format={pxFormat} />
         <SliderField
-          label="Blur"
+          label={t("effects.field.blur")}
           value={s.blur}
           min={0}
           max={60}
@@ -39,7 +39,7 @@ export function InsetControls() {
           format={pxFormat}
         />
         <SliderField
-          label="Spread"
+          label={t("effects.field.spread")}
           value={s.spread}
           min={-20}
           max={20}
@@ -47,9 +47,9 @@ export function InsetControls() {
           format={pxFormat}
         />
       </div>
-      <ColorField label="Shadow color" value={s.color} onChange={(color) => set({ color })} />
+      <ColorField label={t("effects.field.shadowColor")} value={s.color} onChange={(color) => set({ color })} />
       <SliderField
-        label="Opacity"
+        label={t("effects.field.opacity")}
         value={s.opacity}
         min={0}
         max={1}
@@ -57,9 +57,9 @@ export function InsetControls() {
         onChange={(opacity) => set({ opacity })}
         format={(value) => `${Math.round(value * 100)}%`}
       />
-      <ColorField label="Fill" value={s.fill} onChange={(fill) => set({ fill })} />
+      <ColorField label={t("effects.field.fill")} value={s.fill} onChange={(fill) => set({ fill })} />
       <SliderField
-        label="Corner radius"
+        label={t("effects.field.cornerRadius")}
         value={s.radius}
         min={0}
         max={48}

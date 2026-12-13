@@ -6,11 +6,12 @@ import { SliderField } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useEffectSettings, useEffectsStore } from "@/store/effects-store";
+import type { PlainMessageKey } from "@/lib/i18n/translate";
 import type { LongShadowTarget } from "@/types/effects";
 
-const targets: { value: LongShadowTarget; label: string }[] = [
-  { value: "box", label: "Box" },
-  { value: "text", label: "Text" },
+const targets: { value: LongShadowTarget; label: PlainMessageKey }[] = [
+  { value: "box", label: "effects.field.box" },
+  { value: "text", label: "effects.category.text" },
 ];
 
 export function LongShadowControls() {
@@ -33,13 +34,13 @@ export function LongShadowControls() {
         >
           {targets.map((target) => (
             <ToggleGroupItem key={target.value} value={target.value} className="flex-1">
-              {target.label}
+              {t(target.label)}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
       </div>
       <SliderField
-        label="Angle"
+        label={t("effects.field.angle")}
         value={s.angle}
         min={0}
         max={359}
@@ -47,16 +48,16 @@ export function LongShadowControls() {
         format={(value) => `${value}°`}
       />
       <SliderField
-        label="Length"
+        label={t("effects.field.length")}
         value={s.length}
         min={4}
         max={120}
         onChange={(length) => set({ length })}
         format={pxFormat}
       />
-      <ColorField label="Shadow color" value={s.color} onChange={(color) => set({ color })} />
+      <ColorField label={t("effects.field.shadowColor")} value={s.color} onChange={(color) => set({ color })} />
       <SliderField
-        label="Fade"
+        label={t("effects.field.fade")}
         value={s.fade}
         min={0}
         max={1}
@@ -66,9 +67,9 @@ export function LongShadowControls() {
       />
       {s.target === "box" ? (
         <>
-          <ColorField label="Fill" value={s.fill} onChange={(fill) => set({ fill })} />
+          <ColorField label={t("effects.field.fill")} value={s.fill} onChange={(fill) => set({ fill })} />
           <SliderField
-            label="Corner radius"
+            label={t("effects.field.cornerRadius")}
             value={s.radius}
             min={0}
             max={48}

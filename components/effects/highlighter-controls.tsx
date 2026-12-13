@@ -23,9 +23,9 @@ export function HighlighterControls() {
 
   return (
     <>
-      <ColorField label="Highlight color" value={s.color} onChange={(color) => set({ color })} />
+      <ColorField label={t("effects.field.highlightColor")} value={s.color} onChange={(color) => set({ color })} />
       <SliderField
-        label="Thickness"
+        label={t("effects.field.thickness")}
         value={s.thickness}
         min={15}
         max={90}
@@ -34,7 +34,7 @@ export function HighlighterControls() {
         format={(value) => `${value}%`}
       />
       <SliderField
-        label="Vertical offset"
+        label={t("effects.field.verticalOffset")}
         value={s.offset}
         min={-8}
         max={8}
@@ -42,7 +42,11 @@ export function HighlighterControls() {
         onChange={(offset) => set({ offset })}
         format={pxFormat}
       />
-      <ColorField label="Text color" value={s.textColor} onChange={(textColor) => set({ textColor })} />
+      <ColorField
+        label={t("effects.field.textColor")}
+        value={s.textColor}
+        onChange={(textColor) => set({ textColor })}
+      />
       <div className="flex flex-col gap-2 rounded-lg border p-3" role="status" aria-live="polite">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm font-medium">{t("effects.contrast.text")}</span>

@@ -16,7 +16,7 @@ export function GlassControls() {
   return (
     <>
       <SliderField
-        label="Blur"
+        label={t("effects.field.blur")}
         value={s.blur}
         min={0}
         max={40}
@@ -24,7 +24,7 @@ export function GlassControls() {
         format={(v) => `${v}px`}
       />
       <SliderField
-        label="Saturation"
+        label={t("effects.field.saturation")}
         value={s.saturation}
         min={100}
         max={250}
@@ -32,9 +32,9 @@ export function GlassControls() {
         onChange={(saturation) => set({ saturation })}
         format={(v) => `${v}%`}
       />
-      <ColorField label="Tint" value={s.tint} onChange={(tint) => set({ tint })} />
+      <ColorField label={t("effects.field.tint")} value={s.tint} onChange={(tint) => set({ tint })} />
       <SliderField
-        label="Opacity"
+        label={t("effects.field.opacity")}
         value={s.opacity}
         min={0}
         max={0.8}

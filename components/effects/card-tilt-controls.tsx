@@ -14,7 +14,7 @@ export function CardTiltControls() {
   return (
     <>
       <SliderField
-        label="Tilt"
+        label={t("effects.field.tilt")}
         value={s.maxTilt}
         min={2}
         max={25}
@@ -23,7 +23,7 @@ export function CardTiltControls() {
         format={(v) => `${v}°`}
       />
       <SliderField
-        label="Perspective"
+        label={t("effects.field.perspective")}
         value={s.perspective}
         min={300}
         max={1600}
@@ -32,7 +32,7 @@ export function CardTiltControls() {
         format={(v) => `${v}px`}
       />
       <SliderField
-        label="Glare"
+        label={t("effects.field.glare")}
         value={s.glare}
         min={0}
         max={0.8}
@@ -41,7 +41,7 @@ export function CardTiltControls() {
         format={(v) => `${Math.round(v * 100)}%`}
       />
       <SliderField
-        label="Duration"
+        label={t("effects.field.duration")}
         value={s.duration}
         min={100}
         max={600}
@@ -58,7 +58,7 @@ export function CardTiltControls() {
         onChange={(radius) => set({ radius })}
         format={(v) => `${v}px`}
       />
-      <ColorField label="Card color" value={s.fill} onChange={(fill) => set({ fill })} />
+      <ColorField label={t("effects.field.cardColor")} value={s.fill} onChange={(fill) => set({ fill })} />
       <p className="text-xs text-muted-foreground">{t("effects.cardTilt.note")}</p>
     </>
   );

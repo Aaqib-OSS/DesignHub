@@ -42,5 +42,5 @@ export function EffectOutput({ kind, effect }: { kind: EffectKind; effect: Effec
   }, [effect, kind, advanced]);
 
   if (!effect) return <p className="text-sm text-muted-foreground">{t("effects.output.empty")}</p>;
-  return <ExportPanel key={kind} formats={formats} label="Effect code format" />;
+  return <ExportPanel key={kind} formats={formats} label={t("effects.field.codeFormat")} />;
 }

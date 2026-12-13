@@ -10,16 +10,17 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useEffectContext } from "@/hooks/use-effect-context";
 import { skeletonColors } from "@/lib/effects/skeleton";
 import { useEffectSettings, useEffectsStore } from "@/store/effects-store";
+import type { PlainMessageKey } from "@/lib/i18n/translate";
 import type { SkeletonSource, SkeletonTone } from "@/types/effects";
 
-const sources: { value: SkeletonSource; label: string }[] = [
-  { value: "brand", label: "Brand" },
-  { value: "custom", label: "Custom" },
+const sources: { value: SkeletonSource; label: PlainMessageKey }[] = [
+  { value: "brand", label: "effects.field.brand" },
+  { value: "custom", label: "effects.field.custom" },
 ];
 
-const tones: { value: SkeletonTone; label: string }[] = [
-  { value: "light", label: "Light page" },
-  { value: "dark", label: "Dark page" },
+const tones: { value: SkeletonTone; label: PlainMessageKey }[] = [
+  { value: "light", label: "effects.field.lightPage" },
+  { value: "dark", label: "effects.field.darkPage" },
 ];
 
 function Choice<T extends string>({
@@ -30,9 +31,10 @@ function Choice<T extends string>({
 }: {
   label: string;
   value: T;
-  options: { value: T; label: string }[];
+  options: { value: T; label: PlainMessageKey }[];
   onChange: (value: T) => void;
 }) {
+  const { t } = useI18n();
   return (
     <div className="flex flex-col gap-2">
       <Label>{label}</Label>
@@ -45,7 +47,7 @@ function Choice<T extends string>({
       >
         {options.map((option) => (
           <ToggleGroupItem key={option.value} value={option.value} className="flex-1">
-            {option.label}
+            {t(option.label)}
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
@@ -62,10 +64,15 @@ export function SkeletonControls() {
 
   return (
     <>
-      <Choice label="Colors from" value={s.source} options={sources} onChange={(source) => set({ source })} />
+      <Choice
+        label={t("effects.gradientText.colorsFrom")}
+        value={s.source}
+        options={sources}
+        onChange={(source) => set({ source })}
+      />
       {s.source === "brand" ? (
         <>
-          <Choice label="Sits on" value={s.tone} options={tones} onChange={(tone) => set({ tone })} />
+          <Choice label={t("effects.field.sitsOn")} value={s.tone} options={tones} onChange={(tone) => set({ tone })} />
           <div className="flex flex-col gap-1.5">
             <div aria-hidden="true" className="flex h-8 overflow-hidden rounded-md border">
               <span className="flex-1" style={{ background: colors.base }} />
@@ -81,12 +88,16 @@ export function SkeletonControls() {
         </>
       ) : (
         <>
-          <ColorField label="Block" value={s.base} onChange={(base) => set({ base })} />
-          <ColorField label="Highlight" value={s.highlight} onChange={(highlight) => set({ highlight })} />
+          <ColorField label={t("effects.field.block")} value={s.base} onChange={(base) => set({ base })} />
+          <ColorField
+            label={t("effects.field.highlight")}
+            value={s.highlight}
+            onChange={(highlight) => set({ highlight })}
+          />
         </>
       )}
       <SliderField
-        label="Speed"
+        label={t("effects.field.speed")}
         value={s.speed}
         min={0.6}
         max={4}
@@ -95,7 +106,7 @@ export function SkeletonControls() {
         format={(value) => `${value.toFixed(1)}s / sweep`}
       />
       <SliderField
-        label="Angle"
+        label={t("effects.field.angle")}
         value={s.angle}
         min={0}
         max={180}

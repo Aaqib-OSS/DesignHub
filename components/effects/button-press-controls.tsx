@@ -6,13 +6,14 @@ import { SliderField } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useEffectSettings, useEffectsStore } from "@/store/effects-store";
+import type { PlainMessageKey } from "@/lib/i18n/translate";
 import type { ButtonPressEasing } from "@/types/effects";
 
-const easings: { value: ButtonPressEasing; label: string }[] = [
-  { value: "ease-out", label: "Ease out" },
-  { value: "ease-in-out", label: "Ease in out" },
-  { value: "spring", label: "Spring" },
-  { value: "linear", label: "Linear" },
+const easings: { value: ButtonPressEasing; label: PlainMessageKey }[] = [
+  { value: "ease-out", label: "effects.field.easeOut" },
+  { value: "ease-in-out", label: "effects.field.easeInOut" },
+  { value: "spring", label: "effects.field.spring" },
+  { value: "linear", label: "effects.field.linear" },
 ];
 
 export function ButtonPressControls() {
@@ -24,9 +25,9 @@ export function ButtonPressControls() {
 
   return (
     <>
-      <ColorField label="Button color" value={s.fill} onChange={(fill) => set({ fill })} />
+      <ColorField label={t("effects.field.buttonColor")} value={s.fill} onChange={(fill) => set({ fill })} />
       <SliderField
-        label="Lift on hover"
+        label={t("effects.field.liftOnHover")}
         value={s.lift}
         min={0}
         max={12}
@@ -35,7 +36,7 @@ export function ButtonPressControls() {
         format={pxFormat}
       />
       <SliderField
-        label="Press depth"
+        label={t("effects.field.pressDepth")}
         value={s.press}
         min={0}
         max={8}
@@ -44,7 +45,7 @@ export function ButtonPressControls() {
         format={pxFormat}
       />
       <SliderField
-        label="Duration"
+        label={t("effects.field.duration")}
         value={s.duration}
         min={50}
         max={600}
@@ -63,7 +64,7 @@ export function ButtonPressControls() {
         >
           {easings.map((easing) => (
             <ToggleGroupItem key={easing.value} value={easing.value} className="flex-1">
-              {easing.label}
+              {t(easing.label)}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>

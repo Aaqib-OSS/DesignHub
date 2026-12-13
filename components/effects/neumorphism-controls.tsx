@@ -18,7 +18,7 @@ export function NeumorphismControls() {
 
   return (
     <>
-      <ColorField label="Surface" value={s.color} onChange={(color) => set({ color })} />
+      <ColorField label={t("effects.field.surface")} value={s.color} onChange={(color) => set({ color })} />
       <div className="flex flex-col gap-2">
         <Label>{t("effects.neumorphism.shape")}</Label>
         <ToggleGroup
@@ -36,7 +36,7 @@ export function NeumorphismControls() {
         </ToggleGroup>
       </div>
       <SliderField
-        label="Depth"
+        label={t("effects.field.depth")}
         value={s.depth}
         min={1}
         max={40}
@@ -44,7 +44,7 @@ export function NeumorphismControls() {
         format={(v) => `${v}px`}
       />
       <SliderField
-        label="Softness"
+        label={t("effects.field.softness")}
         value={s.blur}
         min={0}
         max={80}
@@ -52,7 +52,7 @@ export function NeumorphismControls() {
         format={(v) => `${v}px`}
       />
       <SliderField
-        label="Intensity"
+        label={t("effects.field.intensity")}
         value={s.intensity}
         min={0.02}
         max={0.4}
@@ -61,7 +61,7 @@ export function NeumorphismControls() {
         format={(v) => `${Math.round(v * 100)}%`}
       />
       <SliderField
-        label="Light direction"
+        label={t("effects.field.lightDirection")}
         value={s.lightAngle}
         min={0}
         max={359}
