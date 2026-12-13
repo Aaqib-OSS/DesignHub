@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { hydrated } from "./storage";
 import { expectUnder } from "./timing";
 
 test("the mockup picker has four groups and a search, and the bracket keys cycle through what is shown", async ({
@@ -47,22 +48,30 @@ test("the social picker finds a template by name or size and opens the folded pl
 
 test("typing in a mockup field keeps the field current and the preview catches up", async ({ page }) => {
   await page.goto("/mockups");
-  const preview = page.locator('img[src^="data:image/svg+xml"]').first();
+  // The preview's own image, inside the canvas that names it: the first data-URL image on the page can be a picker
+  // thumbnail that mounts earlier in the page after this was read, and whose source never changes.
+  const preview = page.getByRole("img", { name: /to zoom/ }).locator("img");
   await expect(preview).toBeVisible();
-  const before = await preview.getAttribute("src");
-  const headline = page.getByLabel("Headline");
-  const text = "Fresh ideas";
+  // Typing before the page has hydrated would lose the first keystrokes when React takes the field over.
+  await hydrated(page);
+  // The default template (a business card) draws the name, not the headline, so the name is the field to type in.
+  const name = page.getByLabel("Name", { exact: true });
+  const text = "Fresh Ideas Studio";
   // Typed with no delay, so the preview has to skip the keystrokes between.
-  await headline.pressSequentially(text, { delay: 0 });
-  await expect(headline).toHaveValue(text);
-  await expect.poll(async () => await preview.getAttribute("src")).not.toBe(before);
+  await name.fill("");
+  await name.pressSequentially(text, { delay: 0 });
+  await expect(name).toHaveValue(text);
+  // The drawing itself must hold the typed text, not just differ from the one before (fonts arriving also change it).
+  await expect
+    .poll(async () => decodeURIComponent((await preview.getAttribute("src")) ?? "").includes(text))
+    .toBe(true);
 });
 
 test("switching to a template that has not loaded yet draws it quickly and keeps the last drawing meanwhile", async ({
   page,
 }, testInfo) => {
   await page.goto("/social");
-  const preview = page.locator('img[src^="data:image/svg+xml"]').first();
+  const preview = page.getByRole("img", { name: /to zoom/ }).locator("img");
   await expect(preview).toBeVisible();
   const before = await preview.getAttribute("src");
 
