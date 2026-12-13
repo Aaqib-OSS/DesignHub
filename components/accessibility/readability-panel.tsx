@@ -22,7 +22,7 @@ export function ReadabilityPanel() {
     <>
       <Panel title={t("home.hl.readability")}>
         <SliderField
-          label="Font size"
+          label={t("a11y.readability.fontSize")}
           value={typography.size}
           min={10}
           max={24}
@@ -39,7 +39,7 @@ export function ReadabilityPanel() {
           format={(v) => v.toFixed(2)}
         />
         <SliderField
-          label="Text column"
+          label={t("a11y.readability.textColumn")}
           value={typography.measure}
           min={240}
           max={1000}
@@ -49,10 +49,7 @@ export function ReadabilityPanel() {
         />
         <CheckList items={checks} label={t("a11y.readability.checks")} />
       </Panel>
-      <Panel
-        title={t("a11y.readability.dyslexiaTitle")}
-        description="Spacing helps many readers; the simulation hints at what reading can feel like."
-      >
+      <Panel title={t("a11y.readability.dyslexiaTitle")} description={t("a11y.readability.dyslexiaDescription")}>
         <SliderField
           label={t("typography.specimen.letterSpacing")}
           value={typography.letterSpacing}
@@ -63,7 +60,7 @@ export function ReadabilityPanel() {
           format={em}
         />
         <SliderField
-          label="Word spacing"
+          label={t("a11y.readability.wordSpacing")}
           value={typography.wordSpacing}
           min={0}
           max={0.5}
@@ -86,7 +83,7 @@ export function ReadabilityPanel() {
         >
           {t("a11y.readability.dyslexiaPreset")}
         </Button>
-        <SwitchField label="Reading simulation (scrambled letters)" checked={simulation} onChange={setSimulation} />
+        <SwitchField label={t("a11y.readability.scrambled")} checked={simulation} onChange={setSimulation} />
       </Panel>
     </>
   );
