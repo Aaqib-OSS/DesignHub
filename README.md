@@ -442,8 +442,9 @@ Uploaded logos and Brand DNA images are processed in the browser and never uploa
 
 - **1.0.0** - the seventeen studios: Typography, Colors, Icons, Export, Background, Effects, SVG, Accessibility, Brand, Logo, Mockups, Social Media, Brand Guidelines, Brand Projects and Brand DNA ✅
 - **1.2.0** - the Icon, SVG, Mockup and Social studios in Spanish, French and Hindi, a folded and lazy Storage panel, studios kept for offline use across updates, a size cap on the runtime cache, and a faster, steadier test suite ✅
-- **2.0.0 (next)** - quality and consolidation: fewer, better and fully tested studios, a versioned project file with migrations, every language complete, and no AI unless you bring your own key
-- **After 2.0** - Plugin marketplace, desktop app, team collaboration
+- **2.0.0** - quality and consolidation: a versioned project file with migrations, a calmer and faster site (the heavy panels load when first used and every route has a size budget), Spanish, French and Hindi in every studio with no hard-coded English left, German started, golden-file tests, and a Content-Security-Policy on every page ✅
+- **2.1.0 (next)** - the carry-over from 2.0: the Mockup studio's object templates folded together, the core message catalog split by studio, coverage gates, right-to-left support, the CLI on npm, a "which studio do I need" page and more German
+- **After 2.1** - Plugin marketplace, desktop app, team collaboration
 
 See [ROADMAP.md](ROADMAP.md) for details.
 

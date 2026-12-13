@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## v2.0.0 - 2026-12-13
+
+DesignHub 2.0 is the quality and consolidation release: the project file is versioned and migrates from 1.x, the site is calmer and lighter, every studio is translated in Spanish, French and Hindi, and more of it is tested. The one breaking change is the project file: 2.0 opens every 1.x file, link and saved project unchanged and writes the new version from then on, so a file saved by 2.0 is not meant to be opened in 1.x. See [the migration guide](docs/migrating-to-v2.md) and [the roadmap](ROADMAP.md) for what moved to 2.1.
+
+### Added
+
 - The Projects messages in German (`de-projects.ts`), and a test that `/projects` in German shows a German heading and no raw keys; German stays in progress (the core and Projects are translated).
 - The Brand Guidelines section and page titles are messages (`lib/guidelines/titles.ts`), translated in the studio and the Accessibility Lab's heading panel; the exported book (PDF, website, Markdown) stays in English and a test pins that (see `docs/translating.md`).
 - The count of hard-coded English in components is 0: `hardcoded-baseline.json` is empty and `pnpm check:hardcoded:ratchet` keeps it there.
