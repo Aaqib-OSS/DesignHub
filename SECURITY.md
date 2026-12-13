@@ -14,8 +14,8 @@ Reports about the AI provider's key handling (for example the key reaching stora
 
 | Version        | Supported         |
 | -------------- | ----------------- |
-| 1.2.x (latest) | ✅ Security fixes |
-| < 1.2          | ❌ Not supported  |
+| 2.0.x (latest) | ✅ Security fixes |
+| < 2.0          | ❌ Not supported  |
 
 Only the latest release on the `main` branch receives security updates. Please upgrade before reporting.
 
