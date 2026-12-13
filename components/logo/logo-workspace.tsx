@@ -2,21 +2,30 @@
 
 import "@/lib/i18n/areas/logo";
 
+import dynamic from "next/dynamic";
 import { useMemo } from "react";
 
 import { SvgPreviewCanvas } from "@/components/canvas/svg-preview-canvas";
 import { StudioLayout } from "@/components/layout/studio-layout";
 import { useI18n } from "@/components/layout/locale-provider";
 import { LogoDocumentPanel } from "@/components/logo/logo-document-panel";
-import { LogoExportPanel } from "@/components/logo/logo-export-panel";
 import { LogoEditorPanel } from "@/components/logo/logo-editor-panel";
 import { LogoGuidesPanel } from "@/components/logo/logo-guides-panel";
-import { LogoVariants } from "@/components/logo/logo-variants";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useBrandTokens } from "@/hooks/use-brand";
 import { brandSurface } from "@/lib/brand/theme";
 import { composeLogoWithGuides } from "@/lib/logo/compose";
 import { useLogoStore } from "@/store/logo-store";
+
+// The variants tab and the export panel are reached after the first look at the logo; their code (the pack builders,
+// the rasterizer, the variant renderers) loads when they are first shown. The skeleton holds their height.
+const LogoVariants = dynamic(() => import("@/components/logo/logo-variants").then((m) => m.LogoVariants), {
+  loading: () => <div aria-hidden="true" className="h-72 rounded-lg border border-dashed bg-muted/30" />,
+});
+const LogoExportPanel = dynamic(() => import("@/components/logo/logo-export-panel").then((m) => m.LogoExportPanel), {
+  ssr: false,
+  loading: () => <div aria-hidden="true" className="h-64 rounded-lg border border-dashed bg-muted/30" />,
+});
 
 export function LogoWorkspace() {
   const { t } = useI18n();

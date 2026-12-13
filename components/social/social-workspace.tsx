@@ -2,13 +2,13 @@
 
 import "@/lib/i18n/areas/social";
 
+import dynamic from "next/dynamic";
 import { memo, useDeferredValue, useMemo } from "react";
 
 import { useI18n } from "@/components/layout/locale-provider";
 import { SvgPreviewCanvas } from "@/components/canvas/svg-preview-canvas";
 import { StudioLayout } from "@/components/layout/studio-layout";
 import { SocialContentPanel } from "@/components/social/social-content-panel";
-import { SocialExportPanel } from "@/components/social/social-export-panel";
 import { SocialPicker } from "@/components/social/social-picker";
 import { Panel } from "@/components/ui/panel";
 import { useLoadedTemplate } from "@/hooks/use-loaded-template";
@@ -17,6 +17,16 @@ import { socialTemplateName } from "@/lib/social/names";
 import { withSafeArea } from "@/lib/social/overlay";
 import { getSocialTemplate, loadSocialTemplate, socialTemplates } from "@/lib/social/registry";
 import { useSocialStore } from "@/store/social-store";
+
+// The export panel (pack builder, rasterizer, README and meta-tag snippets) is below the preview and the content; its code
+// loads after the first paint. The skeleton holds its height.
+const SocialExportPanel = dynamic(
+  () => import("@/components/social/social-export-panel").then((m) => m.SocialExportPanel),
+  {
+    ssr: false,
+    loading: () => <div aria-hidden="true" className="h-64 rounded-lg border border-dashed bg-muted/30" />,
+  },
+);
 
 /** The picker takes no props, so it stays out of the redraws that follow every keystroke. */
 const Templates = memo(SocialPicker);
