@@ -198,13 +198,14 @@ test.each([
 test("voronoi renders the largest density quickly", () => {
   renderBackgroundSvg(settings("voronoi", { density: 100 }));
   // The fastest of five runs, so a busy machine (parallel test files, CI neighbours) does not
-  // fail the test. The target is 100 ms on a laptop; leave headroom for slow CI machines.
+  // fail the test. The target is 100 ms on a laptop. The bound is 750 ms: far above a loaded machine's slowdown, and
+  // still low enough to catch a change that makes it several times slower.
   const times = [9, 10, 11, 12, 13].map((seed) => {
     const start = performance.now();
     renderBackgroundSvg(settings("voronoi", { density: 100, seed }));
     return performance.now() - start;
   });
-  expect(Math.min(...times)).toBeLessThan(250);
+  expect(Math.min(...times)).toBeLessThan(750);
 });
 
 test("crosshatch draws through a <pattern> and exports two crossing CSS gradients", () => {

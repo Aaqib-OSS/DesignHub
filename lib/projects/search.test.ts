@@ -64,21 +64,27 @@ describe("filterSorted on 5,000 projects (#546)", () => {
     projectSorts.flatMap((sort) =>
       ["", "acme", "studio 12", "client", "café orbit"].map((search) => [sort, search] as const),
     ),
-  )("%s, %j: the same projects in the same order as filtering, then sorting", (sort, search) => {
-    for (const [favoritesOnly, tag] of [
-      [false, null],
-      [true, null],
-      [false, "client"],
-    ] as const) {
-      const expected = sortProjects(
-        items.filter(
-          (item) =>
-            (!favoritesOnly || item.favorite) && (!tag || item.tags.includes(tag)) && matchesProject(item, search),
-        ),
-        sort,
-      );
-      const got = filterSorted(sortProjects(items, sort), texts, { search, favoritesOnly, tag });
-      expect(got.map((item) => item.id)).toEqual(expected.map((item) => item.id));
-    }
-  });
+  )(
+    "%s, %j: the same projects in the same order as filtering, then sorting",
+    // Each case filters and sorts 5,000 projects six times; it checks the result, not the time, so a loaded machine gets room.
+    { timeout: 30_000 },
+    (sort, search) => {
+      const sorted = sortProjects(items, sort);
+      for (const [favoritesOnly, tag] of [
+        [false, null],
+        [true, null],
+        [false, "client"],
+      ] as const) {
+        const expected = sortProjects(
+          items.filter(
+            (item) =>
+              (!favoritesOnly || item.favorite) && (!tag || item.tags.includes(tag)) && matchesProject(item, search),
+          ),
+          sort,
+        );
+        const got = filterSorted(sorted, texts, { search, favoritesOnly, tag });
+        expect(got.map((item) => item.id)).toEqual(expected.map((item) => item.id));
+      }
+    },
+  );
 });

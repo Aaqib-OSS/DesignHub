@@ -265,10 +265,17 @@ describe("the runtime cache keeps a record of what it holds", () => {
   test("a put with 1,000 entries already cached reads the size of none of them", async () => {
     const worker = start({ ...build, runtimeLimit: 2000 });
     const reads = { count: 0 };
-    for (let index = 0; index < 1000; index += 1) {
-      await worker.open(`/_next/static/chunks/${index}.js`);
-    }
+    // One real put makes the cache and its record; the other 999 entries are written straight into the cache and the
+    // record, as 999 more puts would leave them. Opening 1,000 files one by one only measured how loaded the machine was.
+    await worker.open("/_next/static/chunks/0.js");
     const runtime = await worker.caches.open("designhub-runtime-one");
+    const record: [string, number][] = [[`${ORIGIN}/_next/static/chunks/0.js`, 3]];
+    for (let index = 1; index < 1000; index += 1) {
+      const href = `${ORIGIN}/_next/static/chunks/${index}.js`;
+      runtime.entries.set(href, counted("old", reads));
+      record.push([href, 3]);
+    }
+    await runtime.put(RUNTIME_RECORD_PATH, new Response(JSON.stringify(record)));
     for (const href of runtime.entries.keys()) {
       if (new URL(href).pathname !== RUNTIME_RECORD_PATH) runtime.entries.set(href, counted("old", reads));
     }
