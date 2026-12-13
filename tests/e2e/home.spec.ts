@@ -1,6 +1,74 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { saved } from "./storage";
+
+/** Whether the whole element is inside the first viewport, with no scrolling. */
+async function inFirstScreen(page: Page, locator: Locator): Promise<boolean> {
+  const box = await locator.boundingBox();
+  const size = page.viewportSize();
+  if (!box || !size) return false;
+  return box.y >= 0 && box.y + box.height <= size.height && box.x >= 0 && box.x + box.width <= size.width;
+}
+
+const firstScreens = [
+  { name: "a laptop", width: 1280, height: 800 },
+  { name: "a phone", width: 390, height: 844 },
+];
+
+for (const { name, width, height } of firstScreens) {
+  test(`the first screen on ${name} (${width}x${height}) is the title, one search and the studio chooser`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+
+    // What a first visit needs is on screen: the title, the one search field, the chooser and its first goal.
+    expect(await inFirstScreen(page, main.getByRole("heading", { level: 1 }))).toBe(true);
+    expect(await inFirstScreen(page, main.getByRole("searchbox"))).toBe(true);
+    expect(await inFirstScreen(page, main.getByRole("heading", { name: "What do you want to make?" }))).toBe(true);
+    expect(await inFirstScreen(page, page.locator("a[data-goal]").first())).toBe(true);
+    await expect(main.getByRole("searchbox")).toHaveCount(1);
+
+    // The version badge, the figures and the two competing calls to action are gone from the first screen.
+    await expect(main.locator("dl")).toHaveCount(0);
+    await expect(main.getByRole("link", { name: "Start designing" })).toHaveCount(0);
+    await expect(main.getByRole("link", { name: "Star on GitHub", exact: true }).first()).not.toBeInViewport();
+    await expect(main.getByText(/MIT licensed/).first()).not.toBeInViewport();
+
+    // The highlights and the closing call to action start below the fold,.
+    const principles = main.getByRole("heading", { name: /Built like the tools/ });
+    const below = await principles.evaluate((element) => element.getBoundingClientRect().top);
+    expect(below).toBeGreaterThanOrEqual(height);
+
+    if (width >= 1024) {
+      // On a laptop every goal and the way to every studio fit on the first screen too.
+      const goals = page.locator("a[data-goal]");
+      expect(await goals.count()).toBe(8);
+      for (let index = 0; index < 8; index++) expect(await inFirstScreen(page, goals.nth(index))).toBe(true);
+      expect(await inFirstScreen(page, page.locator("summary", { hasText: /All \d+ studios/ }))).toBe(true);
+    }
+  });
+}
+
+test("a first visit has the chooser's top slot reserved, so a returning person's link moves nothing", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const heading = page.getByRole("heading", { name: "What do you want to make?" });
+  await expect(heading).toBeVisible();
+  const before = await heading.evaluate((element) => element.getBoundingClientRect().top);
+
+  await page.goto("/colors");
+  await saved(page, "designhub:nav", "colors");
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Continue in the Color Studio" })).toBeVisible();
+  const after = await heading.evaluate((element) => element.getBoundingClientRect().top);
+  expect(after).toBe(before);
+});
 
 test("a first visit shows no continue link, but returning from a studio links back to it", async ({ page }) => {
   await page.goto("/");

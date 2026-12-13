@@ -58,7 +58,6 @@
   --default-transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
 
   --animate-fade-in: fade-in 200ms var(--ease-out-quart);
-  --animate-rise: rise 200ms var(--ease-out-quart);
 
   @keyframes fade-in {
     from {
@@ -66,17 +65,6 @@
     }
     to {
       opacity: 1;
-    }
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
     }
   }
 }

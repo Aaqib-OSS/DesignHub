@@ -6,7 +6,7 @@ import { studios } from "@/lib/navigation";
 /** Every studio, folded: the full list is one click away, and nothing is hidden for good. */
 export function ModuleCards() {
   return (
-    <section aria-labelledby="modules-title" className="mx-auto max-w-6xl px-4 pb-16 md:pb-24">
+    <section aria-labelledby="modules-title" className="mx-auto max-w-6xl px-4 pb-12 md:pb-16">
       <details className="group rounded-xl border bg-card">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-medium [&::-webkit-details-marker]:hidden">
           <span id="modules-title">

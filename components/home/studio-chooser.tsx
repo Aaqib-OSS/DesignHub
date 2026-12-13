@@ -52,28 +52,23 @@ export function StudioChooser() {
   };
 
   return (
-    <section aria-labelledby="chooser-title" className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-16 md:py-24">
-      <div className="flex flex-col items-start gap-2">
+    <section aria-labelledby="chooser-title" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pb-10 md:pb-12">
+      {/* The slot is as tall as the link, so the link appearing for a returning person moves nothing. */}
+      <div className="flex min-h-8 items-end">
         {lastStudio && lastStudio.href !== "/" ? (
           <Link
             href={lastStudio.href}
-            className="group mb-1 inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-border-strong hover:bg-surface-raised hover:text-foreground"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-border-strong hover:bg-surface-raised hover:text-foreground"
           >
             <span className="size-1.5 rounded-full bg-brand" aria-hidden />
             <span>{t("home.continue", { studio: t(`studio.${lastStudio.id}.title`) })}</span>
-            <ArrowUpRight
-              className="size-3 text-subtle-foreground transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
-              aria-hidden
-            />
+            <ArrowUpRight className="size-3 text-subtle-foreground group-hover:text-foreground" aria-hidden />
           </Link>
         ) : null}
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-subtle-foreground">
-          <Message id="home.chooser.eyebrow" />
-        </p>
-        <h2 id="chooser-title" className="text-3xl font-medium md:text-4xl">
-          <Message id="home.chooser.title" />
-        </h2>
       </div>
+      <h2 id="chooser-title" className="text-xl font-medium md:text-2xl">
+        <Message id="home.chooser.title" />
+      </h2>
       <ul ref={list} onKeyDown={move} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {goals.map((goal, position) => {
           const studio = getStudio(goal.studio);
@@ -85,26 +80,22 @@ export function StudioChooser() {
                 data-goal={goal.id}
                 tabIndex={position === stop ? 0 : -1}
                 onFocus={() => setStop(position)}
-                className="group flex h-full flex-col gap-3 rounded-xl border bg-card p-5 transition-[border-color,background-color] duration-200 hover:border-border-strong hover:bg-surface-raised focus-visible:border-ring"
+                className="group flex h-full flex-col gap-2 rounded-xl border bg-card p-4 transition-[border-color,background-color] duration-200 hover:border-border-strong hover:bg-surface-raised focus-visible:border-ring"
               >
-                <span className="flex items-center justify-between gap-3">
-                  <Icon className="size-5 text-brand" aria-hidden />
+                <span className="flex items-center gap-2.5">
+                  <Icon className="size-5 shrink-0 text-brand" aria-hidden />
+                  <span className="text-base font-medium">
+                    <Message id={`home.goal.${goal.id}.title`} />
+                  </span>
                   {kept.has(studio.href) ? (
                     <span
                       role="img"
                       aria-label={t("nav.kept")}
                       title={t("nav.kept")}
                       data-kept
-                      className="ml-auto mr-2 size-1.5 rounded-full bg-success"
+                      className="ml-auto size-1.5 rounded-full bg-success"
                     />
                   ) : null}
-                  <ArrowUpRight
-                    className="size-4 text-subtle-foreground transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
-                    aria-hidden
-                  />
-                </span>
-                <span className="text-base font-medium">
-                  <Message id={`home.goal.${goal.id}.title`} />
                 </span>
                 <span className="text-sm text-muted-foreground">
                   <Message id={`home.goal.${goal.id}.body`} />

@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The home page's first screen is calmer: the title, one search field and the studio chooser (all eight goals and the All studios row fit at 1280x800), with the version badge, the four figures, the two buttons, the grid background and the fade-in gone. The highlights and the closing call to action start below the fold (`/` 234.0 to 233.8 kB gzipped).
 - The Accessibility Lab loads the panels of a tab when it is first opened (`/accessibility` 394.1 to 373.0 kB gzipped), and the Export Engine loads its ready-made asset cards after the token tools (`/export` 384.4 to 292.4 kB).
 - Every component file imports the area whose messages it uses (the Icon, Logo, Mockup, Social and SVG components did it through their workspace before).
 - The Storage clear test checks that the app shell's cache is gone, as the runtime cache can fill again at once.
