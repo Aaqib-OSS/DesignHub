@@ -98,7 +98,7 @@ The home page loads 226.8 kB gzipped, so almost all of it is shared with every r
 
 Tried and dropped: moving the tooltip's provider from the root providers into the studio layout, and giving the theme toggle a native `title`, so the home page would not load the tooltip. It left the first load at 240.9 kB while the menu was still eager: the menu and the tooltip share the same layers, so only removing both can show. After the menu was moved, the tooltip's own share was not measured on its own. What is left in the shared chunks is the framework (about 60%), Radix for the controls every page has (the button's slot, the tooltip's provider) and the app's own code. The next candidates are the tooltip provider (needed by the sidebar and the theme toggle) and the stores, one at a time with `pnpm bundle:shared` and seven Lighthouse runs.
 
-### Done (issues #621 and #622)
+### Done (issues #621, #622 and #631)
 
 Panels that a visitor reaches by a click are loaded with `next/dynamic` and a skeleton of the panel's height, so the page does not jump:
 
@@ -106,6 +106,8 @@ Panels that a visitor reaches by a click are loaded with `next/dynamic` and a sk
 | ---------------- | ------------: | -----------: | --------------------------------------------------------------------------------------------------------------------------------- |
 | `/accessibility` |      394.1 kB |     373.0 kB | the Vision, Reading (type, readability, text spacing, headings), Targets and Motion panels, loaded when their tab is first opened |
 | `/export`        |      384.4 kB |     292.4 kB | the ready-made asset cards (background generators, effects bundle, accessibility report)                                          |
+| `/logo`          |      308.9 kB |     294.6 kB | the variants tab and the export panel (pack builders, rasterizer)                                                                 |
+| `/social`        |      327.6 kB |     312.2 kB | the export panel (pack builder, README and meta-tag snippets)                                                                     |
 
 The Export Engine's zip builder stayed in place: it is 3.5 kB and the Zip button needs it at once. The command palette (cmdk) was already loaded on the first Ctrl+K by `LazyOverlays`; `tests/e2e/command-palette.spec.ts` now fails if it ends up in a page's first scripts.
 

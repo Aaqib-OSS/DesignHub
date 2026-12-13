@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The Projects messages in German (`de-projects.ts`), and a test that `/projects` in German shows a German heading and no raw keys; German stays in progress (the core and Projects are translated).
+- The Brand Guidelines section and page titles are messages (`lib/guidelines/titles.ts`), translated in the studio and the Accessibility Lab's heading panel; the exported book (PDF, website, Markdown) stays in English and a test pins that (see `docs/translating.md`).
+- The count of hard-coded English in components is 0: `hardcoded-baseline.json` is empty and `pnpm check:hardcoded:ratchet` keeps it there.
 - The Brand DNA, Export Engine, Brand Guidelines, Background Studio, canvas and shared UI labels (about 230 hard-coded texts) are messages now, in Spanish, French and Hindi too; the three folders left in `hardcoded-baseline.json` are Typography, Effects and Accessibility (labels the checker did not see before it learned the `label` and `description` props).
 - A test that the command palette's code (cmdk) is not in a page's first scripts and comes down with the first Ctrl+K.
 - The Typography Studio, Effects Lab and Accessibility Lab labels are messages now (about 240 hard-coded texts moved), in Spanish, French and Hindi too.
@@ -40,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The Logo studio's variants and export panels and the Social studio's export panel load after the first paint (`/logo` 308.9 to 294.6 kB gzipped, `/social` 327.6 to 312.2 kB).
+- The timing-sensitive unit tests no longer fail on a busy machine: the service-worker test seeds its 1,000 entries, the search test sorts once per case, and the voronoi bound says why it is 750 ms (three serial runs of the suite pass while other builds run).
 - The home page's first screen is calmer: the title, one search field and the studio chooser (all eight goals and the All studios row fit at 1280x800), with the version badge, the four figures, the two buttons, the grid background and the fade-in gone. The highlights and the closing call to action start below the fold (`/` 234.0 to 233.8 kB gzipped).
 - The Accessibility Lab loads the panels of a tab when it is first opened (`/accessibility` 394.1 to 373.0 kB gzipped), and the Export Engine loads its ready-made asset cards after the token tools (`/export` 384.4 to 292.4 kB).
 - Every component file imports the area whose messages it uses (the Icon, Logo, Mockup, Social and SVG components did it through their workspace before).
