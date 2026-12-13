@@ -30,7 +30,7 @@ Run `pnpm new:language <code>` with a two-letter lowercase code (for example `pn
 
 Then translate: copy the keys you want from the English parts (`en-core.ts` and `en-<area>.ts`, which `en.ts` joins) into the language's parts and translate the values, keeping every key and placeholder. A key in the part of its prefix (`icons.` in `<code>-icons.ts`) is the tidy place, though the core always works. If you are unsure how to translate a message, leave it out and it shows in English. Check that the translations are natural and consistent.
 
-German (`de`) was added this way and is the first example: every part is empty and waiting for translations.
+German (`de`) was added this way and is the first example. It is still in progress: the core messages (`de.ts`) and the Projects area (`de-projects.ts`) are translated, and the other areas (`de-brand.ts`, `de-colors.ts`, `de-icons.ts`, `de-logo.ts`, `de-mockups.ts`, `de-social.ts`, `de-svg.ts`) are empty and waiting for translations. There is no per-area list for a language in progress, so this is the place that says which areas are done; update it when you translate another.
 
 ### Languages in progress
 

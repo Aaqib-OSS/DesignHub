@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { deProjects } from "../../lib/i18n/messages/de-projects";
 import { studios } from "../../lib/navigation";
 
 /**
@@ -37,3 +38,21 @@ for (const studio of studios) {
     }
   });
 }
+
+// The Projects area is translated into German (a language in progress, so the other areas still show English).
+test("Brand Projects in German shows translated text and no raw message keys", async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem("designhub:locale", "de"));
+  await page.goto("/projects");
+  await expect(page.locator("h1").first()).toHaveText("Markenprojekte");
+  await expect(page.getByRole("button", { name: deProjects["projects.new"] }).first()).toBeVisible();
+  await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
+  const found = await page.evaluate((source) => {
+    const pattern = new RegExp(source);
+    const texts = [document.body.innerText];
+    for (const element of document.querySelectorAll("[aria-label], [title], [placeholder]")) {
+      for (const name of ["aria-label", "title", "placeholder"]) texts.push(element.getAttribute(name) ?? "");
+    }
+    return texts.map((text) => pattern.exec(text)?.[0]).filter((match): match is string => Boolean(match));
+  }, KEY.source);
+  expect(found).toEqual([]);
+});
