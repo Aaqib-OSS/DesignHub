@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Kbd } from "@/components/ui/kbd";
+import type { PlainMessageKey } from "@/lib/i18n/translate";
 import { useHotkey } from "@/hooks/use-hotkeys";
 import { fontCategories, fontCategoryLabels } from "@/lib/typography/catalog";
 import type { FontSort } from "@/lib/typography/filter";
@@ -29,10 +30,10 @@ const shortLabels: Record<FontCategory, string> = {
   monospace: "Mono",
 };
 
-const sorts: { value: FontSort; label: string }[] = [
-  { value: "popular", label: "Popular" },
-  { value: "alphabetical", label: "A → Z" },
-  { value: "weights", label: "Most weights" },
+const sorts: { value: FontSort; label: PlainMessageKey | null }[] = [
+  { value: "popular", label: "typography.filters.sort.popular" },
+  { value: "alphabetical", label: null },
+  { value: "weights", label: "typography.filters.sort.weights" },
 ];
 
 export function FontFilters({ resultCount }: { resultCount: number }) {
@@ -90,7 +91,7 @@ export function FontFilters({ resultCount }: { resultCount: number }) {
           <SelectContent>
             {sorts.map((sort) => (
               <SelectItem key={sort.value} value={sort.value}>
-                {sort.label}
+                {sort.label ? t(sort.label) : "A → Z"}
               </SelectItem>
             ))}
           </SelectContent>

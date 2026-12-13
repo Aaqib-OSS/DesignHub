@@ -31,7 +31,11 @@ export function ScaleTable({ steps, headingFont, bodyFont }: ScaleTableProps) {
                 <code className="truncate rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
                   {step.clamp}
                 </code>
-                <CopyButton value={step.clamp} label={`Copy ${step.name} clamp`} className="size-7" />
+                <CopyButton
+                  value={step.clamp}
+                  label={t("typography.scale.copy", { step: step.name })}
+                  className="size-7"
+                />
               </div>
             </div>
             <p

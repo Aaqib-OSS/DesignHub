@@ -25,7 +25,7 @@ export function FontInspector() {
   async function handle(file: File | undefined) {
     if (!file) return;
     if (!isInspectableFont(file)) {
-      toast.error("Unsupported file", { description: "Use an .otf, .ttf or .woff font." });
+      toast.error(t("typography.inspector.unsupported"), { description: t("typography.inspector.formats") });
       return;
     }
     setBusy(true);
@@ -35,9 +35,11 @@ export function FontInspector() {
       await registerLocalFont(buffer.slice(0), inspection.family);
       setResult(inspection);
       setActiveFont(inspection.family);
-      toast.success(`Loaded ${inspection.family}`, { description: "Previewing locally. Nothing was uploaded." });
+      toast.success(t("typography.inspector.loaded", { family: inspection.family }), {
+        description: t("typography.inspector.local"),
+      });
     } catch {
-      toast.error("Could not read that font file.");
+      toast.error(t("typography.inspector.failed"));
     } finally {
       setBusy(false);
     }
@@ -56,7 +58,7 @@ export function FontInspector() {
       id="typography-inspector"
       defaultOpen={false}
       title={t("typography.inspector.title")}
-      description="Inspect a local font file with OpenType.js. It never leaves your device."
+      description={t("typography.inspector.description")}
     >
       <div
         onDragOver={(event) => {

@@ -40,7 +40,7 @@ export function ScaleControls() {
   return (
     <Panel
       title={t("typography.scale.title")}
-      description="Fluid between two viewports. Mobile values on the left, desktop on the right."
+      description={t("typography.scale.description")}
       actions={
         <Button
           variant="ghost"
@@ -54,7 +54,7 @@ export function ScaleControls() {
     >
       <div className="grid grid-cols-2 gap-4">
         <SliderField
-          label="Base · min"
+          label={t("typography.scale.baseMin")}
           value={scale.minBase}
           min={12}
           max={24}
@@ -62,7 +62,7 @@ export function ScaleControls() {
           format={px}
         />
         <SliderField
-          label="Base · max"
+          label={t("typography.scale.baseMax")}
           value={scale.baseSize}
           min={12}
           max={28}
@@ -71,14 +71,18 @@ export function ScaleControls() {
         />
       </div>
       <RatioSelect
-        label="Ratio · min viewport"
+        label={t("typography.scale.ratioMin")}
         value={scale.minRatio}
         onChange={(minRatio) => updateScale({ minRatio })}
       />
-      <RatioSelect label="Ratio · max viewport" value={scale.ratio} onChange={(ratio) => updateScale({ ratio })} />
+      <RatioSelect
+        label={t("typography.scale.ratioMax")}
+        value={scale.ratio}
+        onChange={(ratio) => updateScale({ ratio })}
+      />
       <div className="grid grid-cols-2 gap-4">
         <SliderField
-          label="Min viewport"
+          label={t("typography.scale.minViewport")}
           value={scale.minViewport}
           min={320}
           max={768}
@@ -87,7 +91,7 @@ export function ScaleControls() {
           format={px}
         />
         <SliderField
-          label="Max viewport"
+          label={t("typography.scale.maxViewport")}
           value={scale.maxViewport}
           min={960}
           max={1920}
@@ -98,14 +102,14 @@ export function ScaleControls() {
       </div>
       <div className="grid grid-cols-2 gap-4">
         <SliderField
-          label="Steps up"
+          label={t("typography.scale.stepsUp")}
           value={scale.stepsUp}
           min={1}
           max={8}
           onChange={(stepsUp) => updateScale({ stepsUp })}
         />
         <SliderField
-          label="Steps down"
+          label={t("typography.scale.stepsDown")}
           value={scale.stepsDown}
           min={0}
           max={3}

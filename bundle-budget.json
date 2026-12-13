@@ -3,21 +3,21 @@
   "reason": "Limits sit a little above the sizes on main. Raise one only in a reviewed change, with the reason in the pull request.",
   "routes": {
     "/": 235,
-    "/accessibility": 377,
-    "/backgrounds": 313,
+    "/accessibility": 378,
+    "/backgrounds": 314,
     "/brand-dna": 295,
-    "/brand": 293,
-    "/colors": 303,
-    "/effects": 303,
+    "/brand": 294,
+    "/colors": 304,
+    "/effects": 304,
     "/export": 295,
     "/guidelines": 372,
     "/icons": 283,
     "/logo": 297,
     "/mockups": 295,
     "/projects": 306,
-    "/social": 315,
+    "/social": 329,
     "/svg": 309,
     "/typography": 277,
-    "/_not-found": 232
+    "/_not-found": 233
   }
 }

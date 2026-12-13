@@ -26,7 +26,7 @@ export function SpecimenControls() {
     >
       <WeightPicker />
       <SliderField
-        label="Size"
+        label={t("typography.specimen.size")}
         value={specimen.size}
         min={12}
         max={160}
@@ -34,7 +34,7 @@ export function SpecimenControls() {
         format={(value) => `${value}px`}
       />
       <SliderField
-        label="Line height"
+        label={t("typography.specimen.lineHeight")}
         value={specimen.lineHeight}
         min={0.8}
         max={2.2}
@@ -43,7 +43,7 @@ export function SpecimenControls() {
         format={(value) => value.toFixed(2)}
       />
       <SliderField
-        label="Letter spacing"
+        label={t("typography.specimen.letterSpacing")}
         value={specimen.letterSpacing}
         min={-0.1}
         max={0.3}

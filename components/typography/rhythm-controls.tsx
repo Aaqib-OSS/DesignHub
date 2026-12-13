@@ -19,7 +19,7 @@ export function RhythmControls() {
       collapsible
       id="typography-rhythm"
       title={t("typography.rhythm.title")}
-      description="Line height, letter spacing and weight for headings and body."
+      description={t("typography.rhythm.description")}
       actions={
         <Button
           variant="ghost"
@@ -33,7 +33,7 @@ export function RhythmControls() {
     >
       <div className="grid grid-cols-2 gap-4">
         <SliderField
-          label="Heading weight"
+          label={t("typography.rhythm.headingWeight")}
           value={rhythm.headingWeight}
           min={100}
           max={900}
@@ -41,7 +41,7 @@ export function RhythmControls() {
           onChange={(headingWeight) => updateRhythm({ headingWeight })}
         />
         <SliderField
-          label="Body weight"
+          label={t("typography.rhythm.bodyWeight")}
           value={rhythm.bodyWeight}
           min={100}
           max={900}
@@ -49,7 +49,7 @@ export function RhythmControls() {
           onChange={(bodyWeight) => updateRhythm({ bodyWeight })}
         />
         <SliderField
-          label="Heading leading"
+          label={t("typography.rhythm.headingLeading")}
           value={rhythm.headingLineHeight}
           min={0.8}
           max={1.6}
@@ -58,7 +58,7 @@ export function RhythmControls() {
           format={(v) => v.toFixed(2)}
         />
         <SliderField
-          label="Body leading"
+          label={t("typography.rhythm.bodyLeading")}
           value={rhythm.bodyLineHeight}
           min={1.1}
           max={2.2}
@@ -67,7 +67,7 @@ export function RhythmControls() {
           format={(v) => v.toFixed(2)}
         />
         <SliderField
-          label="Heading tracking"
+          label={t("typography.rhythm.headingTracking")}
           value={rhythm.headingTracking}
           min={-0.08}
           max={0.1}
@@ -76,7 +76,7 @@ export function RhythmControls() {
           format={em}
         />
         <SliderField
-          label="Body tracking"
+          label={t("typography.rhythm.bodyTracking")}
           value={rhythm.bodyTracking}
           min={-0.05}
           max={0.1}

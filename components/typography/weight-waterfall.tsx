@@ -34,9 +34,14 @@ export function WeightWaterfall() {
       collapsible
       id="typography-waterfall"
       title={t("typography.waterfall.title")}
-      description={`Every weight ${activeFont} ships. Click one to preview it.`}
+      description={t("typography.waterfall.description", { family: activeFont })}
     >
-      <div ref={ref} role="group" aria-label={`${activeFont} weights`} className="-mx-2 flex flex-col">
+      <div
+        ref={ref}
+        role="group"
+        aria-label={t("typography.waterfall.weights", { family: activeFont })}
+        className="-mx-2 flex flex-col"
+      >
         {weights.map((weight) => {
           const selected = weight === specimen.weight;
           return (

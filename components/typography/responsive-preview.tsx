@@ -2,24 +2,25 @@
 
 import "@/lib/i18n/areas/mockups";
 
-import { Laptop, Monitor, Smartphone, Tablet } from "lucide-react";
+import { Laptop, Monitor, Smartphone, Tablet, type LucideIcon } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 
 import { useI18n } from "@/components/layout/locale-provider";
 import { SliderField } from "@/components/ui/field";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useElementWidth } from "@/hooks/use-element-width";
+import type { PlainMessageKey } from "@/lib/i18n/translate";
 import { fontStack } from "@/lib/typography/css";
 import { sizeAtViewport } from "@/lib/typography/scale";
 import { useTypographyStore } from "@/store/typography-store";
 import type { TypeScaleStep } from "@/types/typography";
 
 const devices = [
-  { id: "mobile", width: 375, label: "Mobile", icon: Smartphone },
-  { id: "tablet", width: 768, label: "Tablet", icon: Tablet },
-  { id: "laptop", width: 1280, label: "Laptop", icon: Laptop },
-  { id: "desktop", width: 1536, label: "Desktop", icon: Monitor },
-] as const;
+  { id: "mobile", width: 375, label: "typography.responsive.device.mobile", icon: Smartphone },
+  { id: "tablet", width: 768, label: "mockups.template.tablet", icon: Tablet },
+  { id: "laptop", width: 1280, label: "typography.responsive.device.laptop", icon: Laptop },
+  { id: "desktop", width: 1536, label: "typography.responsive.device.desktop", icon: Monitor },
+] as const satisfies readonly { id: string; width: number; label: PlainMessageKey; icon: LucideIcon }[];
 
 /** Renders the fluid scale exactly as it would appear at a given viewport width. */
 export function ResponsivePreview({ steps }: { steps: TypeScaleStep[] }) {
@@ -69,8 +70,8 @@ export function ResponsivePreview({ steps }: { steps: TypeScaleStep[] }) {
           }}
           aria-label={t("typography.responsive.viewport")}
         >
-          {devices.map(({ id, label: english, icon: Icon, width: deviceWidth }) => {
-            const label = id === "tablet" ? t("mockups.template.tablet") : english;
+          {devices.map(({ id, label: key, icon: Icon, width: deviceWidth }) => {
+            const label = t(key);
             return (
               <ToggleGroupItem
                 key={id}
@@ -86,7 +87,7 @@ export function ResponsivePreview({ steps }: { steps: TypeScaleStep[] }) {
         </ToggleGroup>
       </div>
       <SliderField
-        label="Viewport width"
+        label={t("typography.responsive.width")}
         value={viewport}
         min={320}
         max={1920}

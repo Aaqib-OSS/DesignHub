@@ -32,7 +32,7 @@ export function FontPickerList({ label, value, fonts, query, onQueryChange, onSe
         ref={focusOnMount}
         value={query}
         onValueChange={onQueryChange}
-        placeholder={`Search ${label.toLowerCase()}…`}
+        placeholder={t("typography.picker.search", { label: label.toLowerCase() })}
       />
       <CommandList className="max-h-72">
         <CommandEmpty>{t("typography.picker.empty")}</CommandEmpty>

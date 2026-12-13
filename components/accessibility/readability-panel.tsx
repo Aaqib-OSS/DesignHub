@@ -30,7 +30,7 @@ export function ReadabilityPanel() {
           format={(v) => `${v}px`}
         />
         <SliderField
-          label="Line height"
+          label={t("typography.specimen.lineHeight")}
           value={typography.lineHeight}
           min={1}
           max={2.2}
@@ -54,7 +54,7 @@ export function ReadabilityPanel() {
         description="Spacing helps many readers; the simulation hints at what reading can feel like."
       >
         <SliderField
-          label="Letter spacing"
+          label={t("typography.specimen.letterSpacing")}
           value={typography.letterSpacing}
           min={0}
           max={0.2}

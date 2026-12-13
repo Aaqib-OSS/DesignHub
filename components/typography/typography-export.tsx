@@ -44,7 +44,7 @@ export function TypographyExport({ fonts }: { fonts: FontFamily[] }) {
             ),
           )}
       </p>
-      <ExportPanel formats={formats} label="Typography export format" />
+      <ExportPanel formats={formats} label={t("typography.export.format")} />
     </div>
   );
 }

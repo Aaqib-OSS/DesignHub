@@ -216,7 +216,7 @@ export function SpecimenPreview({ className }: { className?: string }) {
       <div className={cn("flex min-h-0 flex-1 flex-col gap-6", comparing && "sm:flex-row sm:gap-8")}>
         <SpecimenPane
           family={activeFont}
-          label={comparing ? "Active" : undefined}
+          label={comparing ? t("typography.specimen.active") : undefined}
           textId="specimen-text"
           useAxes
           actions={
@@ -235,7 +235,12 @@ export function SpecimenPreview({ className }: { className?: string }) {
           }
         />
         {compareFont && (
-          <SpecimenPane family={compareFont} label="Pinned" textId="specimen-text-compare" useAxes={false} />
+          <SpecimenPane
+            family={compareFont}
+            label={t("typography.specimen.pinned")}
+            textId="specimen-text-compare"
+            useAxes={false}
+          />
         )}
       </div>
       {extended && <p className="text-xs text-muted-foreground">{t("typography.specimen.extended")}</p>}

@@ -14,7 +14,7 @@ import { useTypographyStore } from "@/store/typography-store";
 import type { FontAxis } from "@/types/typography";
 
 export function VariablePlayground() {
-  const { t } = useI18n();
+  const { t, plural } = useI18n();
   const activeFont = useTypographyStore((state) => state.activeFont);
   const specimen = useTypographyStore((state) => state.specimen);
   const updateSpecimen = useTypographyStore((state) => state.updateSpecimen);
@@ -54,7 +54,7 @@ export function VariablePlayground() {
       collapsible
       id="typography-variable"
       title={t("typography.variable.title")}
-      description={`${meta?.family} ships ${axes.length} ${axes.length === 1 ? "axis" : "axes"}. Drag or play to explore the design space.`}
+      description={plural("typography.variable.description", axes.length, { family: meta?.family ?? "" })}
       actions={
         <Button variant="ghost" size="icon" onClick={reset} aria-label={t("typography.variable.reset")}>
           <RotateCcw />

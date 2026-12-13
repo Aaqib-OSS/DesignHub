@@ -22,7 +22,7 @@ export function OpenTypeControls() {
       id="typography-opentype"
       defaultOpen={false}
       title={t("typography.opentype.title")}
-      description="Support varies per font. Samples render in the active font so you can see what it ships."
+      description={t("typography.opentype.description")}
     >
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {featureGroups.map((group) => (
