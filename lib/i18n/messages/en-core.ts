@@ -637,6 +637,41 @@ export const enCore = {
   "effects.field.removeLayer": "Remove layer {number}",
   "effects.field.fallbackColor": "Fallback color",
   "effects.field.fallbackAuto": "Fallback color (auto)",
+  "a11y.focus.description":
+    "WCAG 2.2 · 2.4.13 (focus appearance) and 1.4.11. The ring needs 3:1 against the page and the focused button.",
+  "a11y.focus.againstPage": "Against the page",
+  "a11y.focus.againstButton": "Against the button",
+  "a11y.focus.brandPrimary": "Brand primary",
+  "a11y.focus.fix": "Fix (brand is {color})",
+  "a11y.focus.ratioOk": "3:1 ok",
+  "a11y.focus.ratioBelow": "below 3:1",
+  "a11y.gradient.description":
+    "WCAG 1.4.3. The lowest contrast of each text color across {count} points of the gradient, sampled in {space}.",
+  "a11y.headings.description":
+    "Every exported brand book page needs exactly one h1, no skipped heading level and no empty heading. The check reads the generated HTML of the pages the brand book website would export.",
+  "a11y.motion.description":
+    "Reads the CSS each Effects Lab effect exports. Anything that animates or moves needs a prefers-reduced-motion rule.",
+  "a11y.paletteVision.description":
+    "Each pair of brand colors after simulation. Below {threshold} ΔE OK, chart series and status colors are hard to tell apart.",
+  "a11y.readability.fontSize": "Font size",
+  "a11y.readability.textColumn": "Text column",
+  "a11y.readability.wordSpacing": "Word spacing",
+  "a11y.readability.dyslexiaDescription":
+    "Spacing helps many readers; the simulation hints at what reading can feel like.",
+  "a11y.readability.scrambled": "Reading simulation (scrambled letters)",
+  "a11y.targets.description": "WCAG 2.5.8 (AA, 24px + spacing) and 2.5.5 (AAA, 44px).",
+  "a11y.targets.remove": "Remove {name}",
+  "a11y.targets.defaultLabel": "Icon",
+  "a11y.targets.gap": "Spacing between targets",
+  "a11y.targets.results": "Target results",
+  "a11y.textSpacing.description":
+    "Applies line height {lineHeight}, paragraph spacing {paragraph}x, letter spacing {letter}em and word spacing {word}em to the preview, never lower than your own values.",
+  "a11y.textSpacing.test": "Test with WCAG text spacing",
+  "a11y.textSpacing.unknown": "Open the preview to measure it.",
+  "a11y.textSpacing.off": "Off. Turn it on to see whether your layout survives a reader's spacing.",
+  "a11y.vision.description": "Simulated with the Machado 2009 model.",
+  "a11y.vision.compare": "Compare all side by side",
+  "a11y.vision.perceivedDescription": "Contrast after simulation. A pair that only differs in hue collapses here.",
   "pwa.update.body": "Reload to use the latest version.",
   "pwa.update.kept.one":
     "Reload to use the latest version. The {count} studio you kept for offline use will be downloaded again.",

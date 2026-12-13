@@ -12,12 +12,7 @@ import { cn } from "@/lib/utils";
 export function MotionResults({ section }: { section: MotionSection }) {
   const { t } = useI18n();
   return (
-    <Panel
-      collapsible
-      id="a11y-motion"
-      title={t("a11y.tab.motion")}
-      description="Reads the CSS each Effects Lab effect exports. Anything that animates or moves needs a prefers-reduced-motion rule."
-    >
+    <Panel collapsible id="a11y-motion" title={t("a11y.tab.motion")} description={t("a11y.motion.description")}>
       {section.checks.length ? (
         <ul className="flex flex-col gap-2" aria-label={t("a11y.motion.moving")}>
           {section.checks.map((row) => (

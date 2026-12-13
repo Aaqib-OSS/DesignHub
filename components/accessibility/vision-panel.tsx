@@ -26,7 +26,7 @@ export function VisionPanel({
 
   return (
     <>
-      <Panel title={t("home.hl.colorVision")} description="Simulated with the Machado 2009 model.">
+      <Panel title={t("home.hl.colorVision")} description={t("a11y.vision.description")}>
         <div ref={radiosRef} role="radiogroup" aria-label={t("a11y.vision.simulation")} className="flex flex-col gap-1">
           {visionModes.map((mode) => (
             <button
@@ -45,12 +45,9 @@ export function VisionPanel({
             </button>
           ))}
         </div>
-        <SwitchField label="Compare all side by side" checked={compare} onChange={onCompareChange} />
+        <SwitchField label={t("a11y.vision.compare")} checked={compare} onChange={onCompareChange} />
       </Panel>
-      <Panel
-        title={t("a11y.vision.perceived")}
-        description="Contrast after simulation. A pair that only differs in hue collapses here."
-      >
+      <Panel title={t("a11y.vision.perceived")} description={t("a11y.vision.perceivedDescription")}>
         <table className="w-full text-xs">
           <thead>
             <tr className="text-left text-subtle-foreground">

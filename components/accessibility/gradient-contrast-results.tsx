@@ -24,7 +24,7 @@ export function GradientContrastResults() {
       id="a11y-gradient"
       defaultOpen={false}
       title={t("a11y.gradient.title")}
-      description={`WCAG 1.4.3. The lowest contrast of each text color across ${GRADIENT_SAMPLES} points of the gradient, sampled in ${gradient.interpolation}.`}
+      description={t("a11y.gradient.description", { count: GRADIENT_SAMPLES, space: gradient.interpolation })}
     >
       <div className="flex flex-col gap-1">
         <div className="relative my-1 h-8 rounded-md border" style={{ background: strip }} aria-hidden>

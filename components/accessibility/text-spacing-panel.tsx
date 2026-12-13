@@ -57,9 +57,14 @@ export function TextSpacingPanel() {
       id="a11y-text-spacing"
       defaultOpen={false}
       title={t("a11y.textSpacing.title")}
-      description={`Applies line height ${TEXT_SPACING.lineHeight}, paragraph spacing ${TEXT_SPACING.paragraphSpacing}x, letter spacing ${TEXT_SPACING.letterSpacing}em and word spacing ${TEXT_SPACING.wordSpacing}em to the preview, never lower than your own values.`}
+      description={t("a11y.textSpacing.description", {
+        lineHeight: TEXT_SPACING.lineHeight,
+        paragraph: TEXT_SPACING.paragraphSpacing,
+        letter: TEXT_SPACING.letterSpacing,
+        word: TEXT_SPACING.wordSpacing,
+      })}
     >
-      <SwitchField label="Test with WCAG text spacing" checked={enabled} onChange={setEnabled} />
+      <SwitchField label={t("a11y.textSpacing.test")} checked={enabled} onChange={setEnabled} />
       <p role="status" aria-live="polite" className="flex items-start gap-2 text-xs text-muted-foreground">
         {status.kind === "fits" ? (
           <>
@@ -72,9 +77,9 @@ export function TextSpacingPanel() {
             {plural("a11y.textSpacing.clipped", status.ids.length)}
           </>
         ) : status.kind === "unknown" ? (
-          "Open the preview to measure it."
+          t("a11y.textSpacing.unknown")
         ) : (
-          "Off. Turn it on to see whether your layout survives a reader's spacing."
+          t("a11y.textSpacing.off")
         )}
       </p>
     </Panel>

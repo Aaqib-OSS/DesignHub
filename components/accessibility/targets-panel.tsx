@@ -25,7 +25,7 @@ export function TargetsPanel() {
     setTargets(targets.map((target) => (target.id === id ? { ...target, ...change } : target)));
 
   return (
-    <Panel title={t("home.hl.touchTargets")} description="WCAG 2.5.8 (AA, 24px + spacing) and 2.5.5 (AAA, 44px).">
+    <Panel title={t("home.hl.touchTargets")} description={t("a11y.targets.description")}>
       <ul className="flex flex-col gap-2" aria-label={t("a11y.tab.targets")}>
         {targets.map((target) => (
           <li key={target.id} className="grid grid-cols-[1fr_56px_56px_32px] items-center gap-1.5">
@@ -51,7 +51,7 @@ export function TargetsPanel() {
               variant="ghost"
               size="icon"
               className="size-8"
-              aria-label={`Remove ${target.label}`}
+              aria-label={t("a11y.targets.remove", { name: target.label })}
               disabled={targets.length <= 1}
               onClick={() => setTargets(targets.filter((item) => item.id !== target.id))}
             >
@@ -64,12 +64,17 @@ export function TargetsPanel() {
         variant="outline"
         size="sm"
         disabled={targets.length >= 6}
-        onClick={() => setTargets([...targets, { id: createId("target"), label: "Icon", width: 24, height: 24 }])}
+        onClick={() =>
+          setTargets([
+            ...targets,
+            { id: createId("target"), label: t("a11y.targets.defaultLabel"), width: 24, height: 24 },
+          ])
+        }
       >
         <Plus /> {t("a11y.targets.add")}
       </Button>
       <SliderField
-        label="Spacing between targets"
+        label={t("a11y.targets.gap")}
         value={gap}
         min={0}
         max={32}
@@ -77,7 +82,7 @@ export function TargetsPanel() {
         format={(v) => `${v}px`}
       />
       <CheckList
-        label="Target results"
+        label={t("a11y.targets.results")}
         items={results.map((result) => ({
           id: result.target.id,
           label: result.target.label,

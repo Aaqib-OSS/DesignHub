@@ -11,10 +11,7 @@ import type { HeadingsSection } from "@/lib/a11y/headings";
 export function HeadingsResults({ section }: { section: HeadingsSection }) {
   const { t, plural } = useI18n();
   return (
-    <Panel
-      title={t("a11y.headings.title")}
-      description="Every exported brand book page needs exactly one h1, no skipped heading level and no empty heading. The check reads the generated HTML of the pages the brand book website would export."
-    >
+    <Panel title={t("a11y.headings.title")} description={t("a11y.headings.description")}>
       {section.checks.length ? (
         <ul className="flex flex-col gap-2" aria-label={t("a11y.headings.problems")}>
           {section.checks.map((check, index) => (

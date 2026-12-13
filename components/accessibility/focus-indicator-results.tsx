@@ -20,8 +20,8 @@ export function FocusIndicatorResults() {
   const { ring, brandRing, fromBrand } = useFocusRing();
   const check = useMemo(() => focusIndicatorCheck(ring, colors.background, colors.accent), [ring, colors]);
   const ratios = [
-    ["Against the page", check.backgroundRatio],
-    ["Against the button", check.componentRatio],
+    [t("a11y.focus.againstPage"), check.backgroundRatio],
+    [t("a11y.focus.againstButton"), check.componentRatio],
   ] as const;
 
   return (
@@ -30,7 +30,7 @@ export function FocusIndicatorResults() {
       id="a11y-focus"
       defaultOpen={false}
       title={t("a11y.focus.title")}
-      description="WCAG 2.2 · 2.4.13 (focus appearance) and 1.4.11. The ring needs 3:1 against the page and the focused button."
+      description={t("a11y.focus.description")}
     >
       <div
         className={cn(
@@ -60,7 +60,7 @@ export function FocusIndicatorResults() {
             <span className="text-sm font-medium">{t("effects.kind.focus-ring.label")}</span>
             <span className="font-mono text-xs">{ring}</span>
             <span className="text-xs text-muted-foreground">
-              {fromBrand ? "Brand primary" : `Fix (brand is ${brandRing})`}
+              {fromBrand ? t("a11y.focus.brandPrimary") : t("a11y.focus.fix", { color: brandRing })}
             </span>
           </div>
           {check.pass ? (
@@ -76,7 +76,7 @@ export function FocusIndicatorResults() {
               <span className="flex items-center gap-2 font-mono">
                 {formatRatio(value)}
                 <Badge variant={value >= check.required ? "success" : "destructive"}>
-                  {value >= check.required ? "3:1 ok" : "below 3:1"}
+                  {value >= check.required ? t("a11y.focus.ratioOk") : t("a11y.focus.ratioBelow")}
                 </Badge>
               </span>
             </li>

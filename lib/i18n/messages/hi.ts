@@ -639,6 +639,42 @@ export const hi = {
   "effects.field.removeLayer": "लेयर {number} हटाएँ",
   "effects.field.fallbackColor": "फ़ॉलबैक रंग",
   "effects.field.fallbackAuto": "फ़ॉलबैक रंग (ऑटो)",
+  "a11y.focus.description":
+    "WCAG 2.2 · 2.4.13 (फ़ोकस का रूप) और 1.4.11। रिंग का पेज और फ़ोकस वाले बटन के मुक़ाबले 3:1 होना ज़रूरी है।",
+  "a11y.focus.againstPage": "पेज के मुक़ाबले",
+  "a11y.focus.againstButton": "बटन के मुक़ाबले",
+  "a11y.focus.brandPrimary": "ब्रांड प्राइमरी",
+  "a11y.focus.fix": "ठीक करें (ब्रांड का रंग {color} है)",
+  "a11y.focus.ratioOk": "3:1 ठीक",
+  "a11y.focus.ratioBelow": "3:1 से कम",
+  "a11y.gradient.description":
+    "WCAG 1.4.3। ग्रेडिएंट के {count} बिंदुओं पर हर टेक्स्ट रंग का सबसे कम कंट्रास्ट, {space} में सैंपल किया गया।",
+  "a11y.headings.description":
+    "निर्यात किए गए ब्रांड बुक के हर पेज में ठीक एक h1 होना चाहिए, कोई हेडिंग स्तर छूटा नहीं होना चाहिए और कोई हेडिंग खाली नहीं होनी चाहिए। जाँच उन पेजों का बना हुआ HTML पढ़ती है जिन्हें ब्रांड बुक वेबसाइट निर्यात करेगी।",
+  "a11y.motion.description":
+    "हर इफ़ेक्ट्स लैब इफ़ेक्ट जो CSS निर्यात करता है उसे पढ़ता है। जो कुछ भी एनिमेट होता है या हिलता है उसे prefers-reduced-motion नियम चाहिए।",
+  "a11y.paletteVision.description":
+    "सिमुलेशन के बाद ब्रांड रंगों की हर जोड़ी। {threshold} ΔE से कम होने पर चार्ट सीरीज़ और स्टेटस रंगों में फ़र्क़ करना मुश्किल होता है।",
+  "a11y.readability.fontSize": "फ़ॉन्ट आकार",
+  "a11y.readability.textColumn": "टेक्स्ट कॉलम",
+  "a11y.readability.wordSpacing": "शब्दों के बीच की दूरी",
+  "a11y.readability.dyslexiaDescription":
+    "स्पेसिंग कई पाठकों की मदद करती है; सिमुलेशन बताता है कि पढ़ना कैसा लग सकता है।",
+  "a11y.readability.scrambled": "पढ़ने का सिमुलेशन (बिखरे हुए अक्षर)",
+  "a11y.targets.description": "WCAG 2.5.8 (AA, 24px + स्पेसिंग) और 2.5.5 (AAA, 44px)।",
+  "a11y.targets.remove": "{name} हटाएँ",
+  "a11y.targets.defaultLabel": "आइकन",
+  "a11y.targets.gap": "टारगेट के बीच की दूरी",
+  "a11y.targets.results": "टारगेट के नतीजे",
+  "a11y.textSpacing.description":
+    "प्रीव्यू पर लाइन हाइट {lineHeight}, पैराग्राफ़ स्पेसिंग {paragraph}x, अक्षरों की दूरी {letter}em और शब्दों की दूरी {word}em लागू करता है, आपके अपने मानों से कभी कम नहीं।",
+  "a11y.textSpacing.test": "WCAG टेक्स्ट स्पेसिंग के साथ जाँचें",
+  "a11y.textSpacing.unknown": "इसे मापने के लिए प्रीव्यू खोलें।",
+  "a11y.textSpacing.off": "बंद है। यह देखने के लिए चालू करें कि आपका लेआउट पाठक की स्पेसिंग झेल पाता है या नहीं।",
+  "a11y.vision.description": "Machado 2009 मॉडल से सिमुलेट किया गया।",
+  "a11y.vision.compare": "सभी को साथ-साथ तुलना करें",
+  "a11y.vision.perceivedDescription":
+    "सिमुलेशन के बाद का कंट्रास्ट। जो जोड़ी केवल रंगत में अलग होती है वह यहाँ ढह जाती है।",
   "pwa.update.body": "नवीनतम संस्करण के लिए रीलोड करें।",
   "pwa.update.kept.one":
     "नवीनतम संस्करण के लिए रीलोड करें। ऑफ़लाइन उपयोग के लिए रखा गया {count} स्टूडियो फिर से डाउनलोड होगा।",

@@ -655,6 +655,42 @@ export const fr = {
   "effects.field.removeLayer": "Supprimer le calque {number}",
   "effects.field.fallbackColor": "Couleur de repli",
   "effects.field.fallbackAuto": "Couleur de repli (auto)",
+  "a11y.focus.description":
+    "WCAG 2.2 · 2.4.13 (apparence du focus) et 1.4.11. L'anneau doit avoir un rapport de 3:1 avec la page et avec le bouton ayant le focus.",
+  "a11y.focus.againstPage": "Face à la page",
+  "a11y.focus.againstButton": "Face au bouton",
+  "a11y.focus.brandPrimary": "Primaire de la marque",
+  "a11y.focus.fix": "Corriger (la marque est {color})",
+  "a11y.focus.ratioOk": "3:1 conforme",
+  "a11y.focus.ratioBelow": "sous 3:1",
+  "a11y.gradient.description":
+    "WCAG 1.4.3. Le contraste le plus bas de chaque couleur de texte sur {count} points du dégradé, échantillonné en {space}.",
+  "a11y.headings.description":
+    "Chaque page exportée du livre de marque doit avoir exactement un h1, aucun niveau de titre sauté et aucun titre vide. La vérification lit le HTML généré des pages que le site web du livre de marque exporterait.",
+  "a11y.motion.description":
+    "Lit le CSS que chaque effet du Labo d'effets exporte. Tout ce qui s'anime ou bouge a besoin d'une règle prefers-reduced-motion.",
+  "a11y.paletteVision.description":
+    "Chaque paire de couleurs de la marque après simulation. Sous {threshold} ΔE, les séries de graphiques et les couleurs d'état sont difficiles à distinguer.",
+  "a11y.readability.fontSize": "Taille de police",
+  "a11y.readability.textColumn": "Colonne de texte",
+  "a11y.readability.wordSpacing": "Espacement des mots",
+  "a11y.readability.dyslexiaDescription":
+    "L'espacement aide de nombreux lecteurs ; la simulation donne une idée de ce que peut être la lecture.",
+  "a11y.readability.scrambled": "Simulation de lecture (lettres mélangées)",
+  "a11y.targets.description": "WCAG 2.5.8 (AA, 24px + espacement) et 2.5.5 (AAA, 44px).",
+  "a11y.targets.remove": "Retirer {name}",
+  "a11y.targets.defaultLabel": "Icône",
+  "a11y.targets.gap": "Espacement entre les zones",
+  "a11y.targets.results": "Résultats des zones",
+  "a11y.textSpacing.description":
+    "Applique une hauteur de ligne de {lineHeight}, un espacement des paragraphes de {paragraph}x, un espacement des lettres de {letter}em et un espacement des mots de {word}em à l'aperçu, jamais en dessous de vos propres valeurs.",
+  "a11y.textSpacing.test": "Tester avec l'espacement du texte WCAG",
+  "a11y.textSpacing.unknown": "Ouvrez l'aperçu pour le mesurer.",
+  "a11y.textSpacing.off": "Désactivé. Activez-le pour voir si votre mise en page résiste à l'espacement d'un lecteur.",
+  "a11y.vision.description": "Simulé avec le modèle de Machado 2009.",
+  "a11y.vision.compare": "Tout comparer côte à côte",
+  "a11y.vision.perceivedDescription":
+    "Contraste après simulation. Une paire qui ne diffère que par la teinte s'effondre ici.",
   "pwa.update.body": "Rechargez pour utiliser la dernière version.",
   "pwa.update.kept.one":
     "Rechargez pour utiliser la dernière version. Le studio ({count}) conservé hors ligne sera téléchargé de nouveau.",

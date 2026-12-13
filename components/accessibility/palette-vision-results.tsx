@@ -56,7 +56,7 @@ export function PaletteVisionResults({ section }: { section: PaletteVisionSectio
   return (
     <Panel
       title={t("a11y.paletteVision.title")}
-      description={`Each pair of brand colors after simulation. Below ${section.threshold} ΔE OK, chart series and status colors are hard to tell apart.`}
+      description={t("a11y.paletteVision.description", { threshold: section.threshold })}
     >
       <Section id="a11y-vision-pairs" title={t("a11y.paletteVision.pairsTitle")} defaultOpen>
         <ul className="flex flex-col gap-2" aria-label={t("a11y.paletteVision.pairsLabel")}>
