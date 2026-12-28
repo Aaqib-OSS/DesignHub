@@ -1,6 +1,6 @@
 # Roadmap
 
-DesignHub 1.0.0 shipped seventeen studios. The next major version, 2.0.0, is about making them fewer, better and fully tested rather than adding more. The three groups below were the build order of 1.0.0, not separate versions.
+DesignHub 1.0.0 shipped fifteen studios. The next major version, 2.0.0, is about making them fewer, better and fully tested rather than adding more. The three groups below were the build order of 1.0.0, not separate versions.
 
 DesignHub grows one studio at a time. Every studio follows the same principles: open source, local first, no login, no backend, offline first, keyboard first and production ready.
 
@@ -145,7 +145,7 @@ These were on the 2.0.0 plan and did not make the release. They are small, separ
 - **Extension points**: formats, generators, templates and mockups as small typed modules on one registry shape with one test harness each, and `lib/tokens/formats.ts` split. This prepares a plugin system without shipping one.
 - **Coverage gates**: coverage thresholds for `lib/` in CI, and component tests for the stores and flows.
 - **Right-to-left**: support proved with one RTL language (logical CSS properties, mirrored icons, the `dir` attribute).
-- **The CLI on npm**: `@designhub/cli` published with provenance, with the app's output.
+- **The CLI on npm**: the `designhub` package published (its name on npm is to be checked first), with provenance where the release process allows it.
 - **Docs**: a "which studio do I need" page and a first-run tour.
 - **Translations**: the strings that live in data tables the checker cannot read (vision modes, readability checks, effect presets, guideline page descriptions), and German for the other studios.
 
